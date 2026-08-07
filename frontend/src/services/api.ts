@@ -1,25 +1,51 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/v1';
+
+export interface DashboardSummary {
+  total_open_decisions: number;
+  total_estimated_loss_per_day: number;
+  breached_count: number;
+  critical_count: number;
+  avg_decision_age_days: number;
+}
+
+export interface FinancialBreakdown {
+  revenue_loss: number;
+  SLA_penalty: number;
+  operational_cost: number;
+  customer_churn_cost: number;
+}
+
+export interface AIRecommendation {
+  action: string;
+  confidence: number;
+  reason: string;
+}
 
 export interface DecisionRecord {
   decision_id: string;
   title: string;
   department: string;
   current_stage: string;
-  risk_level: string;
-  recommended_action: string;
-  estimated_loss: number;
-  cost_per_day: number;
-  projected_loss_3_days: number;
-  projected_loss_7_days: number;
-  loss_saved: number;
-  sla_total_hours: number;
   elapsed_hours: number;
   remaining_hours: number;
-  human_override: boolean;
-  override_reason: string | null;
-  action_taken: string | null;
-  resolved: boolean;
-  fairness_flag: boolean;
+  breached: boolean;
+  risk_score: number;
+  risk_level: string;
+  estimated_loss: number;
+  recommended_action?: string | null;
+  financial_breakdown?: FinancialBreakdown;
+  top_3_recommendations?: AIRecommendation[];
+  delay_reason?: string | null;
+  cost_per_day?: number;
+  projected_loss_3_days?: number;
+  projected_loss_7_days?: number;
+  loss_saved?: number | null;
+  sla_total_hours?: number;
+  human_override?: boolean;
+  override_reason?: string | null;
+  action_taken?: string | null;
+  resolved?: boolean;
+  fairness_flag?: boolean;
 }
 
 export interface DraftActionResponse {
@@ -31,51 +57,75 @@ export interface ResolveDecisionPayload {
   override_reason?: string | null;
 }
 
+export const fetchDashboardSummary = async (): Promise<DashboardSummary> => {
+  const response = await fetch(`${API_BASE_URL}/dashboard/summary`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch dashboard summary');
+  }
+  return response.json();
+};
+
+export const fetchDecisions = async (): Promise<DecisionRecord[]> => {
+  const response = await fetch(`${API_BASE_URL}/decisions`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch decisions');
+  }
+  return response.json();
+};
+
 export async function getDecision(decisionId: string): Promise<DecisionRecord> {
-  const response = await fetch(`${API_BASE_URL}/v1/decisions/${encodeURIComponent(decisionId)}`);
+  const response = await fetch(`${API_BASE_URL}/decisions/${encodeURIComponent(decisionId)}`);
   if (!response.ok) {
     if (response.status === 404) {
       throw new Error(`Decision '${decisionId}' not found.`);
     }
     throw new Error(`Failed to load decision details (Status: ${response.status})`);
   }
-  return await response.json();
+  return response.json();
 }
 
 export async function generateDraftAction(decisionId: string): Promise<DraftActionResponse> {
-  const response = await fetch(`${API_BASE_URL}/v1/decisions/${encodeURIComponent(decisionId)}/draft-action`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  });
+  const response = await fetch(
+    `${API_BASE_URL}/decisions/${encodeURIComponent(decisionId)}/draft-action`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
+  );
   if (!response.ok) {
     throw new Error(`Failed to generate action draft (Status: ${response.status})`);
   }
-  return await response.json();
+  return response.json();
 }
 
 export async function resolveDecision(
   decisionId: string,
   payload: ResolveDecisionPayload
 ): Promise<DecisionRecord> {
-  const response = await fetch(`${API_BASE_URL}/v1/decisions/${encodeURIComponent(decisionId)}/resolve`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
+  const response = await fetch(
+    `${API_BASE_URL}/decisions/${encodeURIComponent(decisionId)}/resolve`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    }
+  );
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => null);
     if (response.status === 422) {
-      throw new Error(errorData?.detail || 'Override reason is required when overriding recommended action.');
+      throw new Error(
+        errorData?.detail || 'Override reason is required when overriding recommended action.'
+      );
     }
     throw new Error(errorData?.detail || `Failed to resolve decision (Status: ${response.status})`);
   }
 
-  return await response.json();
+  return response.json();
 }
 
 export async function getDecisions(params?: {
@@ -94,11 +144,10 @@ export async function getDecisions(params?: {
     searchParams.append('fairness_flag', String(params.fairness_flag));
   }
   const queryString = searchParams.toString();
-  const url = `${API_BASE_URL}/v1/decisions${queryString ? `?${queryString}` : ''}`;
+  const url = `${API_BASE_URL}/decisions${queryString ? `?${queryString}` : ''}`;
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Failed to fetch decisions (Status: ${response.status})`);
   }
-  return await response.json();
+  return response.json();
 }
-

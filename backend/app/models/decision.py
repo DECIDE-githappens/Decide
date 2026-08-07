@@ -1,25 +1,55 @@
-from sqlalchemy import Column, String, Float, Boolean
-from backend.app.db.database import Base
+from sqlalchemy import Boolean, Column, Float, Integer, String
+from sqlalchemy.types import JSON
 
-class DecisionModel(Base):
-    __tablename__ = "decisions"
+from app.db.database import Base
+
+
+class DecisionRecord(Base):
+    __tablename__ = "decision_records"
 
     decision_id = Column(String, primary_key=True, index=True)
     title = Column(String, nullable=False)
     department = Column(String, nullable=False)
+    decision_type = Column(String, nullable=True)
+    business_unit = Column(String, nullable=True)
+    priority = Column(String, nullable=True)
+    created_date = Column(String, nullable=True)
+    last_updated = Column(String, nullable=True)
     current_stage = Column(String, nullable=False)
-    risk_level = Column(String, nullable=False)
-    recommended_action = Column(String, nullable=False)
-    estimated_loss = Column(Float, nullable=False, default=0.0)
-    cost_per_day = Column(Float, nullable=False, default=0.0)
-    projected_loss_3_days = Column(Float, nullable=False, default=0.0)
-    projected_loss_7_days = Column(Float, nullable=False, default=0.0)
-    loss_saved = Column(Float, nullable=False, default=0.0)
+    current_owner = Column(String, nullable=True)
+    next_escalation = Column(String, nullable=True)
     sla_total_hours = Column(Float, nullable=False, default=0.0)
     elapsed_hours = Column(Float, nullable=False, default=0.0)
     remaining_hours = Column(Float, nullable=False, default=0.0)
-    human_override = Column(Boolean, default=False, nullable=False)
-    override_reason = Column(String, nullable=True)
+    breached = Column(Boolean, nullable=False, default=False)
+    days_pending = Column(Integer, nullable=False, default=0)
+    delay_reason = Column(String, nullable=True)
+    dependencies = Column(JSON, nullable=True)
+    breach_probability = Column(Float, nullable=True)
+    risk_score = Column(Integer, nullable=False, default=0)
+    risk_level = Column(String, nullable=False)
+    business_risk = Column(String, nullable=True)
+    compliance_risk = Column(String, nullable=True)
+    reputation_risk = Column(String, nullable=True)
+    prediction_confidence = Column(Float, nullable=True)
+    cost_per_day = Column(Float, nullable=False, default=0.0)
+    estimated_loss = Column(Float, nullable=False, default=0.0)
+    projected_loss_3_days = Column(Float, nullable=False, default=0.0)
+    projected_loss_7_days = Column(Float, nullable=False, default=0.0)
+    financial_breakdown = Column(JSON, nullable=True)
+    ROI_if_resolved = Column(Float, nullable=True)
+    primary_root_cause = Column(String, nullable=True)
+    secondary_root_cause = Column(String, nullable=True)
+    stakeholders = Column(JSON, nullable=True)
+    top_3_recommendations = Column(JSON, nullable=True)
+    recommended_action = Column(String, nullable=True)
+    action_reason = Column(String, nullable=True)
     action_taken = Column(String, nullable=True)
-    resolved = Column(Boolean, default=False, nullable=False)
-    fairness_flag = Column(Boolean, default=False, nullable=False)
+    resolved = Column(Boolean, nullable=False, default=False)
+    resolution_time_hours = Column(Float, nullable=True)
+    actual_loss = Column(Float, nullable=True)
+    loss_saved = Column(Float, nullable=True)
+    human_override = Column(Boolean, nullable=False, default=False)
+    override_reason = Column(String, nullable=True)
+    fairness_flag = Column(Boolean, nullable=False, default=False)
+    audit_notes = Column(String, nullable=True)

@@ -49,7 +49,7 @@ export const Resolve: React.FC = () => {
     try {
       const data = await getDecision(decision_id);
       setDecision(data);
-      setActionTaken(data.recommended_action);
+      setActionTaken(data.recommended_action || '');
     } catch (err: any) {
       setError(err.message || 'Unable to load decision details.');
     } finally {
