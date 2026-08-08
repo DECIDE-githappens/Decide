@@ -38,8 +38,7 @@ if not logger.handlers:
     logger.addHandler(handler)
     logger.setLevel(logging.INFO)
 
-from langgraph.graph import END, START, StateGraph
-from langgraph.state import DecideOrchestratorState
+from decide.orchestrator.state import DecideOrchestratorState
 from decide.core.models import AgentStatus, AuditVerdict
 from decide.agents.scout import run_scout_agent
 from decide.agents.economist import run_economist_agent
@@ -1105,9 +1104,20 @@ def create_decide_graph() -> StateGraph[DecideOrchestratorState]:
 # ---------------------------------------------------------------------------
 # Module-Level Compiled Application
 # ---------------------------------------------------------------------------
-# Instantiate the graph workflow and compile into the executable application
+
+from langgraph.checkpoint.memory import MemorySaver
+
+# Instantiate the graph workflow
 workflow = create_decide_graph()
-app = workflow.compile()
+
+# Initialize the checkpointer to persist state
+memory = MemorySaver()
+
+# Compile into the executable application with interruption logic
+app = workflow.compile(
+    checkpointer=memory,
+    interrupt_before=["human_node"]
+)
 
 __all__ = [
     "app",
