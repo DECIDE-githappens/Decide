@@ -5,6 +5,7 @@ import json
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
+from pydantic import BaseModel
 
 from app.db.database import get_db
 from app.models.decision import DecisionRecord
@@ -45,7 +46,7 @@ def get_decisions(
     if fairness_flag is not None:
         query = query.filter(DecisionRecord.fairness_flag == fairness_flag)
 
-    return query.order_by(DecisionRecord.risk_score.desc()).all()
+    return query.order_by(DecisionRecord.risk_score.desc().nulls_last()).all()
 
 
 @router.get("/{decision_id}", response_model=DecisionRecordResponse)
@@ -75,7 +76,55 @@ def generate_draft_action(decision_id: str, db: Session = Depends(get_db)):
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Decision with id '{decision_id}' not found",
         )
-    return DraftActionResponse(content="Subject: Urgent Escalation required for...")
+        
+    from app.core.llm import llm_manager
+    
+    # Check if we have the needed context from the database
+    safe_title = decision.title or "Unknown Decision"
+    safe_cause = decision.primary_root_cause or "Unknown Cause"
+    safe_action = decision.recommended_action or "Not yet analyzed."
+    owner = decision.current_owner or "Unassigned"
+    
+    prompt = f"""
+    You are the DECIDE AI Advocate Agent. Write a COMPLETE actionable email draft for the following delayed decision.
+
+    Context:
+    Decision: {safe_title}
+    Owner: {owner}
+    Elapsed Hours: {decision.elapsed_hours}
+    Primary Root Cause: {safe_cause}
+    Risk Score: {decision.risk_score}/10
+    Recommended Action: {safe_action}
+    Projected 7-Day Loss: ${decision.projected_loss_7_days if decision.projected_loss_7_days is not None else 0}
+
+    Include:
+    1. Subject line (e.g., 'Approval Required: ...')
+    2. Body greeting the owner
+    3. Current business impact and urgency
+    4. Recommended action
+    5. Reason
+    6. Next steps
+
+    Format your response purely as the email text without markdown code blocks.
+    """
+    
+    # We use LLMManager directly
+    try:
+        class DraftResponse(BaseModel):
+            content: str
+            
+        result = llm_manager.generate(
+            agent_name="Advocate",
+            system_prompt="You are a professional business AI assistant.",
+            user_prompt=prompt,
+            response_model=DraftResponse
+        )
+        response_text = result.content
+    except Exception as e:
+        logger.error(f"[AI FLOW] Advocate draft generation failed: {e}")
+        response_text = "Subject: Error generating draft\n\nPlease check system logs."
+        
+    return DraftActionResponse(content=response_text)
 
 
 @router.post("/{decision_id}/analyze", response_model=DecisionRecordResponse)

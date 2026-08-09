@@ -33,6 +33,8 @@ export interface DecisionRecord {
   risk_level: string;
   estimated_loss: number;
   recommended_action?: string | null;
+  primary_root_cause?: string | null;
+  audit_notes?: string | null;
   financial_breakdown?: FinancialBreakdown;
   top_3_recommendations?: AIRecommendation[];
   delay_reason?: string | null;

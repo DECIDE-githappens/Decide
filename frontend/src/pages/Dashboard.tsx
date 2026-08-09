@@ -92,7 +92,8 @@ export default function Dashboard() {
 
   // Prepare Analytics Data
   const priorityCount = decisions.reduce((acc, dec) => {
-    acc[dec.risk_level] = (acc[dec.risk_level] || 0) + 1;
+    const level = dec.risk_level || 'Pending';
+    acc[level] = (acc[level] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
@@ -179,11 +180,17 @@ export default function Dashboard() {
                             <span className="text-gray-300">•</span>
                             <span>{dec.current_stage}</span>
                           </div>
+                          <div className="mt-2 flex gap-2">
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${dec.title && dec.title !== 'Pending Decision Extraction' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>S {dec.title && dec.title !== 'Pending Decision Extraction' ? '✓' : '⏳'}</span>
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${dec.risk_score !== null && dec.primary_root_cause !== null ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>E {dec.risk_score !== null && dec.primary_root_cause !== null ? '✓' : '⏳'}</span>
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${dec.recommended_action ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>A {dec.recommended_action ? '✓' : '⏳'}</span>
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${dec.fairness_flag !== null && dec.audit_notes ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>A {dec.fairness_flag !== null && dec.audit_notes ? '✓' : '⏳'}</span>
+                          </div>
                         </div>
                         
                         <div className="flex items-center gap-4 sm:gap-8 shrink-0">
                           <div className="text-right hidden md:block w-24">
-                            <p className="font-bold text-gray-900">{formatCurrency(dec.estimated_loss)}</p>
+                            <p className="font-bold text-gray-900">{formatCurrency(dec.estimated_loss || 0)}</p>
                             <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mt-0.5">Impact</p>
                           </div>
                           <div className="w-20 flex justify-center hidden sm:flex">

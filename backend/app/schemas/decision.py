@@ -51,16 +51,16 @@ class DecisionRecordResponse(BaseModel):
     delay_reason: Optional[str] = None
     dependencies: Optional[List[str]] = None
     breach_probability: Optional[float] = None
-    risk_score: int = 0
-    risk_level: str
+    risk_score: Optional[int] = None
+    risk_level: Optional[str] = None
     business_risk: Optional[str] = None
     compliance_risk: Optional[str] = None
     reputation_risk: Optional[str] = None
     prediction_confidence: Optional[float] = None
-    cost_per_day: float = 0
-    estimated_loss: float
-    projected_loss_3_days: float = 0
-    projected_loss_7_days: float = 0
+    cost_per_day: Optional[float] = None
+    estimated_loss: Optional[float] = None
+    projected_loss_3_days: Optional[float] = None
+    projected_loss_7_days: Optional[float] = None
     financial_breakdown: Optional[FinancialBreakdown] = None
     ROI_if_resolved: Optional[float] = None
     primary_root_cause: Optional[str] = None
@@ -76,7 +76,7 @@ class DecisionRecordResponse(BaseModel):
     loss_saved: Optional[float] = None
     human_override: bool = False
     override_reason: Optional[str] = None
-    fairness_flag: bool = False
+    fairness_flag: Optional[bool] = None
     audit_notes: Optional[str] = None
 
 

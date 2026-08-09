@@ -13,6 +13,8 @@ import traceback
 from datetime import datetime, timezone
 from typing import Union, Dict, Any, Optional, Tuple, List
 
+from app.core.llm import llm_manager
+
 from decide_economist_agent.models import (
     AgentStatus,
     RiskLevelEnum,
@@ -63,6 +65,12 @@ def get_fallback_base_cost(decision_type: str, priority: str) -> float:
     
     # Priority default fallback
     return PRIORITY_DEFAULT_COSTS.get(norm_priority, 500.0)
+
+def _safe_float(val: Any, default: float = 0.0) -> float:
+    try:
+        return float(val) if val is not None else default
+    except (ValueError, TypeError):
+        return default
 
 
 # =============================================================================
@@ -227,147 +235,19 @@ class EconomistAgent:
     - Returns output exclusively to the Orchestrator for PATCH /v1/decisions/{decision_id}.
     """
 
-    def __init__(
-        self,
-        model_name: Optional[str] = None,
-        temperature: float = 0.0,
-        api_key: Optional[str] = None,
-        provider: str = "auto",
-    ):
-        self.provider = provider.lower()
-        self.temperature = temperature
-        
-        # Load API keys securely from parameters or environment
-        self.openai_api_key = api_key if self.provider in ["auto", "openai"] else None
-        self.openai_api_key = self.openai_api_key or os.getenv("OPENAI_API_KEY")
-        
-        self.gemini_api_key = api_key if self.provider in ["auto", "gemini", "google"] else None
-        self.gemini_api_key = self.gemini_api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        
-        self.anthropic_api_key = api_key if self.provider in ["auto", "anthropic"] else None
-        self.anthropic_api_key = self.anthropic_api_key or os.getenv("ANTHROPIC_API_KEY")
-
-        # Determine actual provider if "auto"
-        active_provider = self.provider
-        if active_provider == "auto":
-            if self.openai_api_key:
-                active_provider = "openai"
-            elif self.anthropic_api_key:
-                active_provider = "anthropic"
-            elif self.gemini_api_key:
-                active_provider = "gemini"
-
-        # Set default model name per provider if not explicitly provided
-        if model_name:
-            self.model_name = model_name
-        elif active_provider == "anthropic":
-            self.model_name = os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
-        elif active_provider in ["gemini", "google"]:
-            self.model_name = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
-        else:
-            self.model_name = os.getenv("OPENAI_MODEL", "gpt-4o")
-
-        logger.info(f"Initialized EconomistAgent [Model: {self.model_name}, Provider: {self.provider}]")
+    def __init__(self):
+        logger.info("Initialized EconomistAgent [Provider: shared LLMManager]")
 
     def _call_llm(self, prompt: str) -> EconomistLLMExtractionResult:
         """
-        Executes structured LLM extraction against configured AI providers.
-        Dynamically selects the chat model based on self.provider (OpenAI, Anthropic, Gemini).
-        Raises an exception if the LLM fails to return a valid structured output.
+        Executes structured LLM extraction using shared LLMManager.
         """
-        errors = []
-
-        # 1. Attempt native OpenAI structured outputs API if provider is openai or auto
-        if (self.provider in ["auto", "openai"]) and self.openai_api_key:
-            try:
-                logger.info(f"[LLM] Provider selected: OpenAI")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                from openai import OpenAI
-                client = OpenAI(api_key=self.openai_api_key)
-                response = client.beta.chat.completions.parse(
-                    model=self.model_name,
-                    messages=[
-                        {"role": "system", "content": ECONOMIST_SYSTEM_PROMPT},
-                        {"role": "user", "content": prompt}
-                    ],
-                    response_format=EconomistLLMExtractionResult,
-                    temperature=self.temperature,
-                )
-                parsed = response.choices[0].message.parsed
-                if parsed:
-                    return parsed
-                else:
-                    refusal = response.choices[0].message.refusal
-                    errors.append(f"OpenAI refused extraction: {refusal}")
-            except Exception as e:
-                errors.append(f"OpenAI native client error: {str(e)}")
-
-        # 2. Dynamic LangChain Chat Model Selection based on self.provider
-        try:
-            from langchain_core.messages import SystemMessage, HumanMessage
-            llm = None
-
-            # Anthropic Provider
-            if (self.provider == "anthropic") or (self.provider == "auto" and self.anthropic_api_key and not self.openai_api_key):
-                if not self.anthropic_api_key:
-                    raise ValueError("Anthropic API key is required for provider 'anthropic'. Set ANTHROPIC_API_KEY.")
-                logger.info(f"[LLM] Provider selected: Anthropic")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                from langchain_anthropic import ChatAnthropic
-                llm = ChatAnthropic(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    api_key=self.anthropic_api_key
-                )
-
-            # Gemini / Google Provider
-            elif (self.provider in ["gemini", "google"]) or (self.provider == "auto" and self.gemini_api_key and not self.openai_api_key):
-                if not self.gemini_api_key:
-                    raise ValueError("Google/Gemini API key is required for provider 'gemini'. Set GEMINI_API_KEY or GOOGLE_API_KEY.")
-                logger.info(f"[LLM] Provider selected: Gemini")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                try:
-                    from langchain_google_genai import ChatGoogleGenerativeAI
-                except ImportError:
-                    raise ImportError("The 'langchain_google_genai' package is required for the Gemini/Google provider. Install via 'pip install langchain-google-genai'.")
-                llm = ChatGoogleGenerativeAI(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    google_api_key=self.gemini_api_key
-                )
-
-            # OpenAI / Default Provider
-            elif (self.provider in ["openai", "langchain", "auto"]) and self.openai_api_key:
-                logger.info(f"[LLM] Provider selected: LangChain OpenAI")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                from langchain_openai import ChatOpenAI
-                llm = ChatOpenAI(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    api_key=self.openai_api_key
-                )
-
-            if llm is not None:
-                structured_llm = llm.with_structured_output(EconomistLLMExtractionResult)
-                result = structured_llm.invoke([
-                    SystemMessage(content=ECONOMIST_SYSTEM_PROMPT),
-                    HumanMessage(content=prompt)
-                ])
-                if isinstance(result, EconomistLLMExtractionResult):
-                    return result
-                elif isinstance(result, dict):
-                    return EconomistLLMExtractionResult.model_validate(result)
-
-        except Exception as e:
-            errors.append(f"LangChain ({self.provider}) error: {str(e)}")
-
-        # 3. If no LLM provider succeeded, raise an explicit exception
-        err_msg = (
-            f"LLM extraction failure for provider '{self.provider}': No configured LLM provider succeeded. "
-            f"Details: {'; '.join(errors) if errors else 'No active API key configured.'}"
+        return llm_manager.generate(
+            agent_name="Economist",
+            system_prompt=ECONOMIST_SYSTEM_PROMPT,
+            user_prompt=prompt,
+            response_model=EconomistLLMExtractionResult
         )
-        logger.error(err_msg)
-        raise RuntimeError(err_msg)
 
     def process_record(
         self, 
@@ -403,24 +283,66 @@ class EconomistAgent:
             dep_str = ", ".join(decision.dependencies) if decision.dependencies else "None"
             safe_dependencies = str(dep_str).replace("{", "{{").replace("}", "}}")
 
-            # Format prompt for LLM qualitative extraction
-            prompt = ECONOMIST_USER_PROMPT_TEMPLATE.format(
-                decision_id=safe_decision_id,
-                title=safe_title,
-                department=safe_department,
-                decision_type=safe_decision_type,
-                business_unit=safe_business_unit,
-                priority=safe_priority,
-                sla_total_hours=decision.sla_total_hours,
-                elapsed_hours=decision.elapsed_hours,
-                current_owner=safe_current_owner,
-                next_escalation=safe_next_escalation,
-                dependencies=safe_dependencies,
-                raw_content=safe_raw_content
-            )
+            # Attempt deterministic extraction if it's JSON structured data
+            is_structured = False
+            parsed_data = {}
+            if decision.raw_content:
+                try:
+                    parsed_data = json.loads(decision.raw_content)
+                    if isinstance(parsed_data, dict):
+                        is_structured = True
+                except (json.JSONDecodeError, TypeError):
+                    pass
 
-            # Step 1: Qualitative LLM extraction
-            llm_result: EconomistLLMExtractionResult = self._call_llm(prompt)
+            llm_result = None
+            if is_structured:
+                # Use structured fields directly, falling back to defaults if not present
+                logger.info(f"Using deterministic extraction for {decision.decision_id} from structured input.")
+                
+                def get_enum(enum_cls, val, default):
+                    try:
+                        return enum_cls(val) if val else default
+                    except ValueError:
+                        return default
+
+                # Extract values from either the parsed raw_content or the DecisionRecordInput itself
+                extracted_base_cost = _safe_float(parsed_data.get("explicit_base_cost") or decision.explicit_base_cost)
+                if extracted_base_cost <= 0.0:
+                    extracted_base_cost = None
+                    
+                llm_result = EconomistLLMExtractionResult(
+                    explicit_base_cost=extracted_base_cost,
+                    revenue_loss_share=None,
+                    sla_penalty_amount=None,
+                    primary_root_cause=get_enum(RootCauseEnum, parsed_data.get("primary_root_cause") or decision.primary_root_cause, RootCauseEnum.PROCESS_INDECISION),
+                    secondary_root_cause=get_enum(RootCauseEnum, parsed_data.get("secondary_root_cause") or decision.secondary_root_cause, RootCauseEnum.NONE),
+                    root_cause_detail=parsed_data.get("root_cause_detail") or "Deterministically extracted.",
+                    business_risk=get_enum(RiskLevelEnum, parsed_data.get("business_risk") or decision.business_risk, RiskLevelEnum.MEDIUM),
+                    compliance_risk=get_enum(RiskLevelEnum, parsed_data.get("compliance_risk") or decision.compliance_risk, RiskLevelEnum.LOW),
+                    reputation_risk=get_enum(RiskLevelEnum, parsed_data.get("reputation_risk") or decision.reputation_risk, RiskLevelEnum.LOW),
+                    prediction_confidence=1.0,
+                    reasoning="Calculated via deterministic matrix without LLM intervention."
+                )
+            
+            if not llm_result:
+                # Format prompt for LLM qualitative extraction
+                prompt = ECONOMIST_USER_PROMPT_TEMPLATE.format(
+                    decision_id=safe_decision_id,
+                    title=safe_title,
+                    department=safe_department,
+                    decision_type=safe_decision_type,
+                    business_unit=safe_business_unit,
+                    priority=safe_priority,
+                    sla_total_hours=decision.sla_total_hours,
+                    elapsed_hours=decision.elapsed_hours,
+                    current_owner=safe_current_owner,
+                    next_escalation=safe_next_escalation,
+                    dependencies=safe_dependencies,
+                    raw_content=safe_raw_content
+                )
+
+                # Step 1: Qualitative LLM extraction
+                llm_result = self._call_llm(prompt)
 
             # Step 2: Hybrid Cost Routing
             fallback_cost = get_fallback_base_cost(decision.decision_type, decision.priority)

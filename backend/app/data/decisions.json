@@ -8,7 +8,7 @@
     "priority": "High",
     "created_date": "2026-07-20T09:00:00Z",
     "last_updated": "2026-07-28T10:00:00Z",
-    "current_stage": "Completed",
+    "current_stage": "Awaiting Advocate",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 72,
@@ -51,29 +51,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Wait for standard vendor quote",
-        "confidence": 0.74,
-        "reason": "Standard protocol prevents budget overruns"
-      },
-      {
-        "action": "Approve partial budget",
-        "confidence": 0.45,
-        "reason": "Unblocks critical infra, limits financial risk"
-      }
-    ],
-    "recommended_action": "Wait for standard vendor quote",
-    "action_reason": "Mitigates long-term budget variance risks",
-    "action_taken": "Approved partial budget",
-    "resolved": true,
-    "resolution_time_hours": 74,
-    "actual_loss": 3000,
-    "loss_saved": 10500,
-    "human_override": true,
-    "override_reason": "VP requested immediate unblock bypassing standard AI recommendation",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
+    "human_override": false,
+    "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA breached by 2 hours; resolved via executive override."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1002",
@@ -234,35 +223,30 @@
     "priority": "Critical",
     "created_date": "2026-07-31T10:00:00Z",
     "last_updated": "2026-07-31T12:00:00Z",
-    "current_stage": "Completed",
+    "current_stage": "New",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 4,
-    "elapsed_hours": 3.5,
-    "remaining_hours": 0,
+    "elapsed_hours": 0,
+    "remaining_hours": 4,
     "breached": false,
     "days_pending": 0,
-    "delay_reason": "Validating patch compatibility with legacy ERP",
+    "delay_reason": null,
     "dependencies": [],
-    "breach_probability": 1.0,
-    "risk_score": 98,
-    "risk_level": "Critical",
-    "business_risk": "Critical",
-    "compliance_risk": "High",
-    "reputation_risk": "High",
-    "prediction_confidence": 0.92,
-    "cost_per_day": 50000,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 1500000,
-    "projected_loss_7_days": 5000000,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 5000000,
-    "primary_root_cause": "Technical - Zero Day Exploit",
+    "breach_probability": null,
+    "risk_score": null,
+    "risk_level": null,
+    "business_risk": null,
+    "compliance_risk": null,
+    "reputation_risk": null,
+    "prediction_confidence": null,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
+    "primary_root_cause": null,
     "secondary_root_cause": null,
     "stakeholders": [
       {
@@ -274,29 +258,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Wait for extended QA completion",
-        "confidence": 0.7,
-        "reason": "Standard operational safeguard against ERP downtime"
-      },
-      {
-        "action": "Deploy immediately skipping extended QA",
-        "confidence": 0.3,
-        "reason": "Exploit is active in the wild; extreme risk"
-      }
-    ],
-    "recommended_action": "Wait for extended QA completion",
-    "action_reason": "Standard operational safeguard",
-    "action_taken": "Deploy immediately skipping extended QA",
-    "resolved": true,
-    "resolution_time_hours": 3.5,
-    "actual_loss": 0,
-    "loss_saved": 5000000,
-    "human_override": true,
-    "override_reason": "CISO mandated immediate deployment, bypassing QA gate and AI safety recommendation",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
+    "human_override": false,
+    "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Emergency override deployed successfully."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1005",
@@ -307,8 +280,8 @@
     "priority": "Low",
     "created_date": "2026-07-29T10:00:00Z",
     "last_updated": "2026-07-31T10:00:00Z",
-    "current_stage": "Level 1 Review",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 120,
     "elapsed_hours": 48,
@@ -326,17 +299,12 @@
     "compliance_risk": "Low",
     "reputation_risk": "Low",
     "prediction_confidence": 0.91,
-    "cost_per_day": 0,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 0,
-    "projected_loss_7_days": 5000,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 250000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Vendor - Creative Delay",
     "secondary_root_cause": null,
     "stakeholders": [
@@ -345,8 +313,8 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [],
-    "recommended_action": "Pending review",
+    "top_3_recommendations": null,
+    "recommended_action": null,
     "action_reason": null,
     "action_taken": null,
     "resolved": false,
@@ -356,7 +324,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Normal processing."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1006",
@@ -823,8 +791,8 @@
     "priority": "Medium",
     "created_date": "2026-07-20T09:00:00Z",
     "last_updated": "2026-07-31T09:00:00Z",
-    "current_stage": "Escalated",
-    "current_owner": "Senior Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 168,
     "elapsed_hours": 264,
@@ -842,17 +810,12 @@
     "compliance_risk": "Medium",
     "reputation_risk": "Medium",
     "prediction_confidence": 0.86,
-    "cost_per_day": 100,
-    "estimated_loss": 1100,
-    "projected_loss_3_days": 1400,
-    "projected_loss_7_days": 1800,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 1100,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 30000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Process - Committee Deadlock",
     "secondary_root_cause": "Process - Unclear Ownership",
     "stakeholders": [
@@ -865,25 +828,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Escalate to CHRO for tie-break",
-        "confidence": 0.82,
-        "reason": "Committee deadlocked; requires executive decision"
-      },
-      {
-        "action": "Force ranked voting via Qualtrics",
-        "confidence": 0.55,
-        "reason": "May resolve quantitatively without escalation"
-      },
-      {
-        "action": "Restart RFP process",
-        "confidence": 0.1,
-        "reason": "Will cause 3+ month delay"
-      }
-    ],
-    "recommended_action": "Escalate to CHRO for tie-break",
-    "action_reason": "Committee deadlocked; requires executive decision",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -892,7 +839,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA breached. Escalating to avoid further delay."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1013",
@@ -976,8 +923,8 @@
     "priority": "Critical",
     "created_date": "2026-07-30T10:00:00Z",
     "last_updated": "2026-07-31T10:00:00Z",
-    "current_stage": "Level 2 Review",
-    "current_owner": "Senior Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 72,
     "elapsed_hours": 24,
@@ -995,17 +942,12 @@
     "compliance_risk": "High",
     "reputation_risk": "Low",
     "prediction_confidence": 0.96,
-    "cost_per_day": 0,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 0,
-    "projected_loss_7_days": 0,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 0,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "None",
     "secondary_root_cause": null,
     "stakeholders": [
@@ -1018,15 +960,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve provision",
-        "confidence": 0.99,
-        "reason": "Auditors have pre-cleared the numbers"
-      }
-    ],
-    "recommended_action": "Approve provision",
-    "action_reason": "Auditors have pre-cleared the numbers",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -1035,7 +971,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Pending final signature."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1015",
@@ -1046,70 +982,49 @@
     "priority": "Low",
     "created_date": "2026-07-25T08:00:00Z",
     "last_updated": "2026-07-27T10:00:00Z",
-    "current_stage": "Completed",
-    "current_owner": "Manager",
-    "next_escalation": "Senior Manager",
+    "current_stage": "New",
+    "current_owner": null,
+    "next_escalation": null,
     "sla_total_hours": 72,
-    "elapsed_hours": 48,
-    "remaining_hours": 24,
+    "elapsed_hours": 0,
+    "remaining_hours": 72,
     "breached": false,
     "days_pending": 0,
-    "delay_reason": "None",
+    "delay_reason": null,
     "dependencies": [],
-    "breach_probability": 0.05,
-    "risk_score": 10,
-    "risk_level": "Low",
-    "business_risk": "Low",
-    "compliance_risk": "Low",
-    "reputation_risk": "Low",
-    "prediction_confidence": 0.98,
-    "cost_per_day": 0,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 0,
-    "projected_loss_7_days": 0,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 500,
-    "primary_root_cause": "None",
-    "secondary_root_cause": "None",
+    "breach_probability": null,
+    "risk_score": null,
+    "risk_level": null,
+    "business_risk": null,
+    "compliance_risk": null,
+    "reputation_risk": null,
+    "prediction_confidence": null,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
+    "primary_root_cause": null,
+    "secondary_root_cause": null,
     "stakeholders": [
       {
         "role": "Analyst",
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve batch",
-        "confidence": 0.99,
-        "reason": "All expenses within policy"
-      },
-      {
-        "action": "Reject line 4",
-        "confidence": 0.1,
-        "reason": "Missing receipt"
-      },
-      {
-        "action": "Request manager review",
-        "confidence": 0.05,
-        "reason": "Standard audit"
-      }
-    ],
-    "recommended_action": "Approve batch",
-    "action_reason": "All expenses within policy",
-    "action_taken": "Approve batch",
-    "resolved": true,
-    "resolution_time_hours": 48,
-    "actual_loss": 0,
-    "loss_saved": 0,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Standard approval."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1016",
@@ -1272,8 +1187,8 @@
     "priority": "Critical",
     "created_date": "2026-07-29T14:00:00Z",
     "last_updated": "2026-07-30T16:00:00Z",
-    "current_stage": "Completed",
-    "current_owner": "VP",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": "None",
     "sla_total_hours": 48,
     "elapsed_hours": 26,
@@ -1291,17 +1206,12 @@
     "compliance_risk": "Low",
     "reputation_risk": "Medium",
     "prediction_confidence": 0.89,
-    "cost_per_day": 5000,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 15000,
-    "projected_loss_7_days": 35000,
-    "financial_breakdown": {
-      "revenue_loss": 5000,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 1200000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Process - Margin Analysis",
     "secondary_root_cause": "None",
     "stakeholders": [
@@ -1310,34 +1220,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve 15% discount",
-        "confidence": 0.8,
-        "reason": "Maintains minimum margin"
-      },
-      {
-        "action": "Reject and counter at 10%",
-        "confidence": 0.5,
-        "reason": "Increases profitability"
-      },
-      {
-        "action": "Request finance review",
-        "confidence": 0.3,
-        "reason": "Standard check"
-      }
-    ],
-    "recommended_action": "Approve 15% discount",
-    "action_reason": "Maintains margin while closing deal",
-    "action_taken": "Approve 20% discount",
-    "resolved": true,
-    "resolution_time_hours": 26,
-    "actual_loss": 0,
-    "loss_saved": 35000,
-    "human_override": true,
-    "override_reason": "VP granted 20% to close strategic logo",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
+    "human_override": false,
+    "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Strategic override applied."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1019",
@@ -1872,8 +1766,8 @@
     "priority": "Low",
     "created_date": "2026-07-29T09:00:00Z",
     "last_updated": "2026-07-31T09:00:00Z",
-    "current_stage": "Completed",
-    "current_owner": "Lead",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Manager",
     "sla_total_hours": 96,
     "elapsed_hours": 48,
@@ -1908,34 +1802,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve promo",
-        "confidence": 0.95,
-        "reason": "Standard regional play"
-      },
-      {
-        "action": "Delay to next month",
-        "confidence": 0.2,
-        "reason": "Aligns with national campaign"
-      },
-      {
-        "action": "Increase discount by 2%",
-        "confidence": 0.4,
-        "reason": "More aggressive positioning"
-      }
-    ],
-    "recommended_action": "Approve promo",
-    "action_reason": "Standard regional play",
-    "action_taken": "Approve promo",
-    "resolved": true,
-    "resolution_time_hours": 48,
-    "actual_loss": 0,
-    "loss_saved": 0,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "No issues."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1027",
@@ -2022,8 +1900,8 @@
     "priority": "High",
     "created_date": "2026-07-22T08:00:00Z",
     "last_updated": "2026-07-27T16:00:00Z",
-    "current_stage": "Completed",
-    "current_owner": "Senior Manager",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Director",
     "sla_total_hours": 168,
     "elapsed_hours": 128,
@@ -2060,34 +1938,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve signoff",
-        "confidence": 0.95,
-        "reason": "Pen-test passed with minor warnings"
-      },
-      {
-        "action": "Delay 1 week for fixes",
-        "confidence": 0.4,
-        "reason": "Clear all warnings first"
-      },
-      {
-        "action": "Reject Phase 2",
-        "confidence": 0.05,
-        "reason": "Critical failure (not present)"
-      }
-    ],
-    "recommended_action": "Approve signoff",
-    "action_reason": "Pen-test passed with acceptable risk",
-    "action_taken": "Approve signoff",
-    "resolved": true,
-    "resolution_time_hours": 128,
-    "actual_loss": 0,
-    "loss_saved": 10500,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Cloud migration approved."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1029",
@@ -2098,8 +1960,8 @@
     "priority": "Low",
     "created_date": "2026-06-25T09:00:00Z",
     "last_updated": "2026-07-28T10:00:00Z",
-    "current_stage": "Completed",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": "Senior Manager",
     "sla_total_hours": 336,
     "elapsed_hours": 793,
@@ -2115,17 +1977,12 @@
     "compliance_risk": "Medium",
     "reputation_risk": "Low",
     "prediction_confidence": 0.98,
-    "cost_per_day": 0,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 0,
-    "projected_loss_7_days": 0,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 0,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Process - Low Prioritization",
     "secondary_root_cause": "Process - Resource Bottleneck",
     "stakeholders": [
@@ -2134,34 +1991,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve minor updates",
-        "confidence": 0.92,
-        "reason": "Brings ToS to current standard"
-      },
-      {
-        "action": "Outsource review",
-        "confidence": 0.5,
-        "reason": "Frees internal resources"
-      },
-      {
-        "action": "Continue delaying",
-        "confidence": 0.3,
-        "reason": "No immediate compliance threat"
-      }
-    ],
-    "recommended_action": "Approve minor updates",
-    "action_reason": "Quickly clears backlog",
-    "action_taken": "Outsource review",
-    "resolved": true,
-    "resolution_time_hours": 793,
-    "actual_loss": 0,
-    "loss_saved": 0,
-    "human_override": true,
-    "override_reason": "Manager outsourced to external firm due to sustained internal capacity limits.",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
+    "human_override": false,
+    "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA massively breached. Outsourced for resolution."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1030",
@@ -2172,8 +2013,8 @@
     "priority": "Critical",
     "created_date": "2026-07-28T10:00:00Z",
     "last_updated": "2026-07-31T12:00:00Z",
-    "current_stage": "VP Review",
-    "current_owner": "VP",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "None",
     "sla_total_hours": 48,
     "elapsed_hours": 74,
@@ -2211,25 +2052,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve budget",
-        "confidence": 0.85,
-        "reason": "Secures prime ad slot before cutoff"
-      },
-      {
-        "action": "Reduce spend by 20%",
-        "confidence": 0.4,
-        "reason": "Lowers financial exposure"
-      },
-      {
-        "action": "Cancel campaign",
-        "confidence": 0.1,
-        "reason": "Misses major brand opportunity"
-      }
-    ],
-    "recommended_action": "Approve budget",
-    "action_reason": "Secures prime ad slot before cutoff",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -2238,7 +2063,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA breached. Critical ad inventory at risk."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1031",
@@ -2326,63 +2151,42 @@
     "priority": "High",
     "created_date": "2026-07-28T09:00:00Z",
     "last_updated": "2026-07-31T14:00:00Z",
-    "current_stage": "Director Review",
-    "current_owner": "Director",
-    "next_escalation": "VP",
+    "current_stage": "New",
+    "current_owner": null,
+    "next_escalation": null,
     "sla_total_hours": 48,
-    "elapsed_hours": 77,
-    "remaining_hours": -29,
-    "breached": true,
-    "days_pending": 3,
-    "delay_reason": "Primary vendor strike",
+    "elapsed_hours": 0,
+    "remaining_hours": 48,
+    "breached": false,
+    "days_pending": 0,
+    "delay_reason": null,
     "dependencies": [
       "Vendor Union"
     ],
-    "breach_probability": 1.0,
-    "risk_score": 88,
-    "risk_level": "High",
-    "business_risk": "High",
-    "compliance_risk": "Low",
-    "reputation_risk": "Medium",
-    "prediction_confidence": 0.89,
-    "cost_per_day": 25000,
-    "estimated_loss": 50000,
-    "projected_loss_3_days": 125000,
-    "projected_loss_7_days": 300000,
-    "financial_breakdown": {
-      "revenue_loss": 20000,
-      "SLA_penalty": 0,
-      "operational_cost": 30000,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 500000,
-    "primary_root_cause": "External - Third Party Unresponsive",
-    "secondary_root_cause": "Technical - System Outage",
+    "breach_probability": null,
+    "risk_score": null,
+    "risk_level": null,
+    "business_risk": null,
+    "compliance_risk": null,
+    "reputation_risk": null,
+    "prediction_confidence": null,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
+    "primary_root_cause": null,
+    "secondary_root_cause": null,
     "stakeholders": [
       {
         "role": "Manager",
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Activate backup vendor",
-        "confidence": 0.92,
-        "reason": "Restores supply chain at 15% premium"
-      },
-      {
-        "action": "Wait out the strike",
-        "confidence": 0.2,
-        "reason": "Costs $25k/day"
-      },
-      {
-        "action": "Air freight critical stock",
-        "confidence": 0.6,
-        "reason": "Highly expensive mitigation"
-      }
-    ],
-    "recommended_action": "Activate backup vendor",
-    "action_reason": "Most cost-effective restoration of supply chain",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -2391,7 +2195,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA breached. Supply lines currently frozen."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1033",
@@ -2630,61 +2434,40 @@
     "priority": "Low",
     "created_date": "2026-07-24T09:00:00Z",
     "last_updated": "2026-07-31T11:00:00Z",
-    "current_stage": "Manager Approval",
-    "current_owner": "Manager",
-    "next_escalation": "Senior Manager",
+    "current_stage": "New",
+    "current_owner": null,
+    "next_escalation": null,
     "sla_total_hours": 120,
-    "elapsed_hours": 170,
-    "remaining_hours": -50,
-    "breached": true,
-    "days_pending": 7,
-    "delay_reason": "Manager on vacation",
+    "elapsed_hours": 0,
+    "remaining_hours": 120,
+    "breached": false,
+    "days_pending": 0,
+    "delay_reason": null,
     "dependencies": [],
-    "breach_probability": 1.0,
-    "risk_score": 18,
-    "risk_level": "Low",
-    "business_risk": "Low",
-    "compliance_risk": "Low",
-    "reputation_risk": "Low",
-    "prediction_confidence": 0.98,
-    "cost_per_day": 100,
-    "estimated_loss": 500,
-    "projected_loss_3_days": 800,
-    "projected_loss_7_days": 1500,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 500,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 15000,
-    "primary_root_cause": "Process - Approval Vacation",
-    "secondary_root_cause": "None",
+    "breach_probability": null,
+    "risk_score": null,
+    "risk_level": null,
+    "business_risk": null,
+    "compliance_risk": null,
+    "reputation_risk": null,
+    "prediction_confidence": null,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
+    "primary_root_cause": null,
+    "secondary_root_cause": null,
     "stakeholders": [
       {
         "role": "Lead",
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Auto-approve via proxy",
-        "confidence": 0.95,
-        "reason": "Standard renewal, low risk"
-      },
-      {
-        "action": "Wait for return",
-        "confidence": 0.4,
-        "reason": "Risks software lockout"
-      },
-      {
-        "action": "Escalate to Director",
-        "confidence": 0.6,
-        "reason": "Bypass vacation"
-      }
-    ],
-    "recommended_action": "Auto-approve via proxy",
-    "action_reason": "Prevents operational disruption for support team",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -2693,7 +2476,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Breached. Waiting on proxy approval."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1037",
@@ -3980,8 +3763,8 @@
     "priority": "Low",
     "created_date": "2026-07-29T10:00:00Z",
     "last_updated": "2026-07-31T11:00:00Z",
-    "current_stage": "Manager Approval",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Director",
     "sla_total_hours": 72,
     "elapsed_hours": 65,
@@ -4018,25 +3801,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve pending PR",
-        "confidence": 0.9,
-        "reason": "Maintains schedule"
-      },
-      {
-        "action": "Remove quote and publish",
-        "confidence": 0.7,
-        "reason": "Bypasses dependency"
-      },
-      {
-        "action": "Wait for PR",
-        "confidence": 0.5,
-        "reason": "Safe but delays email"
-      }
-    ],
-    "recommended_action": "Remove quote and publish",
-    "action_reason": "Bypasses dependency",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -4045,7 +3812,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA at risk. PR holding up send."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1055",
@@ -4056,8 +3823,8 @@
     "priority": "High",
     "created_date": "2026-07-31T09:00:00Z",
     "last_updated": "2026-07-31T10:00:00Z",
-    "current_stage": "VP Review",
-    "current_owner": "VP",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": "None",
     "sla_total_hours": 48,
     "elapsed_hours": 9,
@@ -4073,17 +3840,12 @@
     "compliance_risk": "Low",
     "reputation_risk": "Low",
     "prediction_confidence": 0.98,
-    "cost_per_day": 0,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 0,
-    "projected_loss_7_days": 0,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 0,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 0,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "None",
     "secondary_root_cause": "None",
     "stakeholders": [
@@ -4092,25 +3854,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve payment",
-        "confidence": 0.99,
-        "reason": "Services rendered"
-      },
-      {
-        "action": "Dispute hours",
-        "confidence": 0.1,
-        "reason": "No evidence of overbilling"
-      },
-      {
-        "action": "Delay payment",
-        "confidence": 0.05,
-        "reason": "Unprofessional"
-      }
-    ],
-    "recommended_action": "Approve payment",
-    "action_reason": "Services rendered",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -4119,7 +3865,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1056",
@@ -4278,8 +4024,8 @@
     "priority": "Medium",
     "created_date": "2026-07-31T11:00:00Z",
     "last_updated": "2026-07-31T12:00:00Z",
-    "current_stage": "Director Review",
-    "current_owner": "Director",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "VP",
     "sla_total_hours": 72,
     "elapsed_hours": 7,
@@ -4314,25 +4060,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Waive penalty",
-        "confidence": 0.85,
-        "reason": "Saves $50k renewal"
-      },
-      {
-        "action": "Enforce penalty",
-        "confidence": 0.4,
-        "reason": "Client will churn"
-      },
-      {
-        "action": "Offer 50% credit",
-        "confidence": 0.6,
-        "reason": "Compromise"
-      }
-    ],
-    "recommended_action": "Waive penalty",
-    "action_reason": "Saves $50k renewal",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -4341,7 +4071,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Good relationship management."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1059",
@@ -4796,8 +4526,8 @@
     "priority": "Medium",
     "created_date": "2026-06-03T06:15:00Z",
     "last_updated": "2026-06-18T06:45:00Z",
-    "current_stage": "Analyst Review",
-    "current_owner": "COO",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Senior Manager",
     "sla_total_hours": 48,
     "elapsed_hours": 32,
@@ -4847,25 +4577,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Hedge and approve candidate offer",
-        "confidence": 0.71,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Deploy revised contract terms",
-        "confidence": 0.75,
-        "reason": "Minimizes downstream financial exposure"
-      },
-      {
-        "action": "Activate revised contract terms",
-        "confidence": 0.79,
-        "reason": "Minimizes downstream financial exposure"
-      }
-    ],
-    "recommended_action": "Hedge and approve candidate offer",
-    "action_reason": "Fastest path to unblock without added risk",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -4874,7 +4588,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 16h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1066",
@@ -5215,8 +4929,8 @@
     "priority": "Medium",
     "created_date": "2026-06-02T16:00:00Z",
     "last_updated": "2026-06-03T19:00:00Z",
-    "current_stage": "Escalated",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": "Lead",
     "sla_total_hours": 168,
     "elapsed_hours": 64,
@@ -5235,17 +4949,12 @@
     "compliance_risk": "Medium",
     "reputation_risk": "Low",
     "prediction_confidence": 0.61,
-    "cost_per_day": 1000,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 3000,
-    "projected_loss_7_days": 7000,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 2000,
-      "customer_churn_cost": 1000
-    },
-    "ROI_if_resolved": 25000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Data - Conflicting Benchmarks",
     "secondary_root_cause": "Technical - Investigation",
     "stakeholders": [
@@ -5262,20 +4971,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Reject discount request",
-        "confidence": 0.51,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Escalate to compliance exception",
-        "confidence": 0.84,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      }
-    ],
-    "recommended_action": "Reject discount request",
-    "action_reason": "Fastest path to unblock without added risk",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -5284,7 +4982,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 104h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1071",
@@ -5376,7 +5074,7 @@
     "priority": "High",
     "created_date": "2026-07-20T23:15:00Z",
     "last_updated": "2026-07-28T05:15:00Z",
-    "current_stage": "Completed",
+    "current_stage": "Awaiting Advocate",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 96,
@@ -5418,29 +5116,18 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Wait for vendor proposal",
-        "confidence": 0.73,
-        "reason": "Balances cost against long-term vendor relationship"
-      },
-      {
-        "action": "Accept escalation to VP",
-        "confidence": 0.83,
-        "reason": "Fastest path to unblock without added risk"
-      }
-    ],
-    "recommended_action": "Wait for vendor proposal",
-    "action_reason": "Balances cost against long-term vendor relationship",
-    "action_taken": "Accept escalation to VP",
-    "resolved": true,
-    "resolution_time_hours": 7,
-    "actual_loss": 0,
-    "loss_saved": 10000,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Resolved on time with 89h to spare."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1073",
@@ -5714,8 +5401,8 @@
     "priority": "Low",
     "created_date": "2026-07-06T01:30:00Z",
     "last_updated": "2026-08-11T06:45:00Z",
-    "current_stage": "Lead Review",
-    "current_owner": "Senior Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": "VP",
     "sla_total_hours": 72,
     "elapsed_hours": 47,
@@ -5733,17 +5420,12 @@
     "compliance_risk": "Medium",
     "reputation_risk": "Low",
     "prediction_confidence": 0.93,
-    "cost_per_day": 750,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 2250,
-    "projected_loss_7_days": 5250,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 750,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 150000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Process - Resource Bottleneck",
     "secondary_root_cause": "None",
     "stakeholders": [
@@ -5764,20 +5446,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Deploy revised contract terms",
-        "confidence": 0.63,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Restate compliance exception",
-        "confidence": 0.48,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      }
-    ],
-    "recommended_action": "Deploy revised contract terms",
-    "action_reason": "Fastest path to unblock without added risk",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -5786,7 +5457,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 25h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1077",
@@ -5886,8 +5557,8 @@
     "priority": "Low",
     "created_date": "2026-07-11T08:30:00Z",
     "last_updated": "2026-07-17T06:00:00Z",
-    "current_stage": "VP Review",
-    "current_owner": "COO",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Senior Manager",
     "sla_total_hours": 48,
     "elapsed_hours": 50,
@@ -5933,20 +5604,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Reject campaign creative",
-        "confidence": 0.5,
-        "reason": "Minimizes downstream financial exposure"
-      },
-      {
-        "action": "Publish discount request",
-        "confidence": 0.88,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      }
-    ],
-    "recommended_action": "Reject campaign creative",
-    "action_reason": "Minimizes downstream financial exposure",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -5955,7 +5615,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Currently pending, 0h remaining before breach risk."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1079",
@@ -6216,39 +5876,34 @@
     "priority": "Medium",
     "created_date": "2026-07-21T14:00:00Z",
     "last_updated": "2026-07-09T17:15:00Z",
-    "current_stage": "Director Review",
-    "current_owner": "Analyst",
-    "next_escalation": "Manager",
+    "current_stage": "New",
+    "current_owner": null,
+    "next_escalation": null,
     "sla_total_hours": 72,
-    "elapsed_hours": 60,
-    "remaining_hours": 12,
+    "elapsed_hours": 0,
+    "remaining_hours": 72,
     "breached": false,
-    "days_pending": 2,
-    "delay_reason": "Pending executive sign-off",
+    "days_pending": 0,
+    "delay_reason": null,
     "dependencies": [
       "InfoSec Review",
       "Vendor Pricing API"
     ],
-    "breach_probability": 0.98,
-    "risk_score": 87,
-    "risk_level": "Critical",
-    "business_risk": "High",
-    "compliance_risk": "Medium",
-    "reputation_risk": "Low",
-    "prediction_confidence": 0.46,
-    "cost_per_day": 2000,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 6000,
-    "projected_loss_7_days": 14000,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 4000,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 25000,
-    "primary_root_cause": "Process - Low Prioritization",
-    "secondary_root_cause": "Process - Low Prioritization",
+    "breach_probability": null,
+    "risk_score": null,
+    "risk_level": null,
+    "business_risk": null,
+    "compliance_risk": null,
+    "reputation_risk": null,
+    "prediction_confidence": null,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
+    "primary_root_cause": null,
+    "secondary_root_cause": null,
     "stakeholders": [
       {
         "role": "Data Privacy Officer",
@@ -6267,25 +5922,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Wait for backup supplier plan",
-        "confidence": 0.68,
-        "reason": "Balances cost against long-term vendor relationship"
-      },
-      {
-        "action": "Wait for audit remediation plan",
-        "confidence": 0.65,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      },
-      {
-        "action": "Hedge and approve budget request",
-        "confidence": 0.54,
-        "reason": "Balances cost against long-term vendor relationship"
-      }
-    ],
-    "recommended_action": "Wait for backup supplier plan",
-    "action_reason": "Balances cost against long-term vendor relationship",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -6294,7 +5933,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 12h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1083",
@@ -6385,8 +6024,8 @@
     "priority": "Low",
     "created_date": "2026-07-08T23:00:00Z",
     "last_updated": "2026-08-04T20:00:00Z",
-    "current_stage": "Analyst Review",
-    "current_owner": "Analyst",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Director",
     "sla_total_hours": 96,
     "elapsed_hours": 25,
@@ -6436,20 +6075,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Outsource quality deviation report",
-        "confidence": 0.63,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Activate discount request",
-        "confidence": 0.48,
-        "reason": "Balances cost against long-term vendor relationship"
-      }
-    ],
-    "recommended_action": "Outsource quality deviation report",
-    "action_reason": "Fastest path to unblock without added risk",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -6458,7 +6086,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 71h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1085",
@@ -6631,8 +6259,8 @@
     "priority": "Low",
     "created_date": "2026-06-10T15:00:00Z",
     "last_updated": "2026-06-08T17:15:00Z",
-    "current_stage": "VP Review",
-    "current_owner": "Lead",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": "Lead",
     "sla_total_hours": 96,
     "elapsed_hours": 62,
@@ -6650,17 +6278,12 @@
     "compliance_risk": "Medium",
     "reputation_risk": "Medium",
     "prediction_confidence": 0.76,
-    "cost_per_day": 1000,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 3000,
-    "projected_loss_7_days": 7000,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 2000,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 10000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Technical - System Outage",
     "secondary_root_cause": "External - Regulatory Delay",
     "stakeholders": [
@@ -6673,25 +6296,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve standard SLA extension",
-        "confidence": 0.54,
-        "reason": "Minimizes downstream financial exposure"
-      },
-      {
-        "action": "Hedge and approve backup supplier plan",
-        "confidence": 0.45,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      },
-      {
-        "action": "Activate candidate offer",
-        "confidence": 0.7,
-        "reason": "Minimizes downstream financial exposure"
-      }
-    ],
-    "recommended_action": "Approve standard SLA extension",
-    "action_reason": "Minimizes downstream financial exposure",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -6699,8 +6306,8 @@
     "loss_saved": null,
     "human_override": false,
     "override_reason": null,
-    "fairness_flag": true,
-    "audit_notes": "On track, 34h remaining in SLA window."
+    "fairness_flag": false,
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1088",
@@ -7280,38 +6887,33 @@
     "priority": "High",
     "created_date": "2026-06-21T21:45:00Z",
     "last_updated": "2026-07-01T11:30:00Z",
-    "current_stage": "Completed",
+    "current_stage": "New",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 48,
-    "elapsed_hours": 17,
-    "remaining_hours": 31,
+    "elapsed_hours": 0,
+    "remaining_hours": 48,
     "breached": false,
     "days_pending": 0,
-    "delay_reason": "Cleared after final sign-off",
+    "delay_reason": null,
     "dependencies": [
       "Executive Sign-off"
     ],
-    "breach_probability": 0.43,
-    "risk_score": 34,
-    "risk_level": "Medium",
-    "business_risk": "Low",
-    "compliance_risk": "Low",
-    "reputation_risk": "Low",
-    "prediction_confidence": 0.87,
-    "cost_per_day": 350,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 1050,
-    "projected_loss_7_days": 2450,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 350,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 100000,
-    "primary_root_cause": "Compliance - Equity Review",
-    "secondary_root_cause": "None",
+    "breach_probability": null,
+    "risk_score": null,
+    "risk_level": null,
+    "business_risk": null,
+    "compliance_risk": null,
+    "reputation_risk": null,
+    "prediction_confidence": null,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
+    "primary_root_cause": null,
+    "secondary_root_cause": null,
     "stakeholders": [
       {
         "role": "Finance Lead",
@@ -7330,29 +6932,18 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Publish backup supplier plan",
-        "confidence": 0.42,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Activate campaign creative",
-        "confidence": 0.52,
-        "reason": "Balances cost against long-term vendor relationship"
-      }
-    ],
-    "recommended_action": "Publish backup supplier plan",
-    "action_reason": "Fastest path to unblock without added risk",
-    "action_taken": "Activate campaign creative",
-    "resolved": true,
-    "resolution_time_hours": 17,
-    "actual_loss": 0,
-    "loss_saved": 5000,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Resolved on time with 31h to spare."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1096",
@@ -7451,8 +7042,8 @@
     "priority": "Medium",
     "created_date": "2026-07-08T09:00:00Z",
     "last_updated": "2026-07-08T13:45:00Z",
-    "current_stage": "Director Review",
-    "current_owner": "Director",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Lead",
     "sla_total_hours": 24,
     "elapsed_hours": 7,
@@ -7501,25 +7092,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Approve candidate offer",
-        "confidence": 0.59,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Route to campaign creative",
-        "confidence": 0.41,
-        "reason": "Minimizes downstream financial exposure"
-      },
-      {
-        "action": "Accept revised contract terms",
-        "confidence": 0.77,
-        "reason": "Minimizes downstream financial exposure"
-      }
-    ],
-    "recommended_action": "Approve candidate offer",
-    "action_reason": "Fastest path to unblock without added risk",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -7528,7 +7103,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 17h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1098",
@@ -7704,8 +7279,8 @@
     "priority": "Medium",
     "created_date": "2026-07-18T03:30:00Z",
     "last_updated": "2026-08-23T14:15:00Z",
-    "current_stage": "Director Review",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Manager",
     "sla_total_hours": 120,
     "elapsed_hours": 77,
@@ -7756,20 +7331,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Reject revised contract terms",
-        "confidence": 0.8,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      },
-      {
-        "action": "Restate backup supplier plan",
-        "confidence": 0.41,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      }
-    ],
-    "recommended_action": "Reject revised contract terms",
-    "action_reason": "Preserves stakeholder alignment and reduces rework",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -7778,7 +7342,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 43h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1101",
@@ -7789,8 +7353,8 @@
     "priority": "Medium",
     "created_date": "2026-07-27T18:00:00Z",
     "last_updated": "2026-07-11T20:00:00Z",
-    "current_stage": "Senior Manager Review",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": "Lead",
     "sla_total_hours": 96,
     "elapsed_hours": 63,
@@ -7837,20 +7401,9 @@
         "status": "Rejected"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Route to revised contract terms",
-        "confidence": 0.72,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      },
-      {
-        "action": "Route to policy draft",
-        "confidence": 0.71,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      }
-    ],
-    "recommended_action": "Route to revised contract terms",
-    "action_reason": "Reduces compliance exposure ahead of audit window",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -7859,7 +7412,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 33h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1102",
@@ -7870,8 +7423,8 @@
     "priority": "Medium",
     "created_date": "2026-06-27T00:00:00Z",
     "last_updated": "2026-06-21T18:30:00Z",
-    "current_stage": "Lead Review",
-    "current_owner": "Director",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 168,
     "elapsed_hours": 57,
@@ -7917,25 +7470,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Waive policy draft",
-        "confidence": 0.78,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      },
-      {
-        "action": "Expedite via budget request",
-        "confidence": 0.56,
-        "reason": "Balances cost against long-term vendor relationship"
-      },
-      {
-        "action": "Reject escalation to VP",
-        "confidence": 0.62,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      }
-    ],
-    "recommended_action": "Waive policy draft",
-    "action_reason": "Reduces compliance exposure ahead of audit window",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -7944,7 +7481,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 111h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1103",
@@ -8210,7 +7747,7 @@
     "priority": "Low",
     "created_date": "2026-06-12T14:30:00Z",
     "last_updated": "2026-07-07T06:30:00Z",
-    "current_stage": "Completed",
+    "current_stage": "Awaiting Economist",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 120,
@@ -8231,17 +7768,12 @@
     "compliance_risk": "Low",
     "reputation_risk": "High",
     "prediction_confidence": 0.56,
-    "cost_per_day": 750,
-    "estimated_loss": 0,
-    "projected_loss_3_days": 2250,
-    "projected_loss_7_days": 5250,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 0,
-      "operational_cost": 2250,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 10000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "External - Legal Review Delay",
     "secondary_root_cause": "External - Third Party Unresponsive",
     "stakeholders": [
@@ -8254,29 +7786,18 @@
         "status": "Under Review"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Waive candidate offer",
-        "confidence": 0.87,
-        "reason": "Balances cost against long-term vendor relationship"
-      },
-      {
-        "action": "Reassign to candidate offer",
-        "confidence": 0.5,
-        "reason": "Fastest path to unblock without added risk"
-      }
-    ],
-    "recommended_action": "Waive candidate offer",
-    "action_reason": "Balances cost against long-term vendor relationship",
-    "action_taken": "Reassign to candidate offer",
-    "resolved": true,
-    "resolution_time_hours": 73,
-    "actual_loss": 0,
-    "loss_saved": 666,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Resolved on time with 47h to spare."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1107",
@@ -8371,7 +7892,7 @@
     "priority": "High",
     "created_date": "2026-07-10T18:00:00Z",
     "last_updated": "2026-08-21T11:15:00Z",
-    "current_stage": "Completed",
+    "current_stage": "Awaiting Advocate",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 24,
@@ -8423,29 +7944,18 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Restate revised contract terms",
-        "confidence": 0.74,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      },
-      {
-        "action": "Hedge and approve quality deviation report",
-        "confidence": 0.44,
-        "reason": "Balances cost against long-term vendor relationship"
-      }
-    ],
-    "recommended_action": "Restate revised contract terms",
-    "action_reason": "Reduces compliance exposure ahead of audit window",
-    "action_taken": "Hedge and approve quality deviation report",
-    "resolved": true,
-    "resolution_time_hours": 25,
-    "actual_loss": 350,
-    "loss_saved": 3125,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "SLA breached by 1h; resolved via standard workflow."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1109",
@@ -8545,7 +8055,7 @@
     "priority": "Critical",
     "created_date": "2026-07-22T23:45:00Z",
     "last_updated": "2026-08-27T07:15:00Z",
-    "current_stage": "Completed",
+    "current_stage": "Awaiting Advocate",
     "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 96,
@@ -8588,29 +8098,18 @@
         "status": "Rejected"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Publish vendor proposal",
-        "confidence": 0.6,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      },
-      {
-        "action": "Expedite via revised contract terms",
-        "confidence": 0.78,
-        "reason": "Minimizes downstream financial exposure"
-      }
-    ],
-    "recommended_action": "Publish vendor proposal",
-    "action_reason": "Preserves stakeholder alignment and reduces rework",
-    "action_taken": "Publish vendor proposal",
-    "resolved": true,
-    "resolution_time_hours": 48,
-    "actual_loss": 0,
-    "loss_saved": 1666,
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
+    "action_taken": null,
+    "resolved": false,
+    "resolution_time_hours": null,
+    "actual_loss": null,
+    "loss_saved": null,
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Resolved on time with 48h to spare."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1111",
@@ -8621,8 +8120,8 @@
     "priority": "Medium",
     "created_date": "2026-07-02T17:15:00Z",
     "last_updated": "2026-08-18T15:00:00Z",
-    "current_stage": "VP Review",
-    "current_owner": "Senior Manager",
+    "current_stage": "Awaiting Economist",
+    "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 72,
     "elapsed_hours": 86,
@@ -8640,17 +8139,12 @@
     "compliance_risk": "Low",
     "reputation_risk": "Low",
     "prediction_confidence": 0.57,
-    "cost_per_day": 750,
-    "estimated_loss": 2250,
-    "projected_loss_3_days": 2250,
-    "projected_loss_7_days": 5250,
-    "financial_breakdown": {
-      "revenue_loss": 0,
-      "SLA_penalty": 500,
-      "operational_cost": 2250,
-      "customer_churn_cost": 0
-    },
-    "ROI_if_resolved": 200000,
+    "cost_per_day": null,
+    "estimated_loss": null,
+    "projected_loss_3_days": null,
+    "projected_loss_7_days": null,
+    "financial_breakdown": null,
+    "ROI_if_resolved": null,
     "primary_root_cause": "Process - Unclear Ownership",
     "secondary_root_cause": "None",
     "stakeholders": [
@@ -8663,20 +8157,9 @@
         "status": "Pending"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Waive revised contract terms",
-        "confidence": 0.53,
-        "reason": "Fastest path to unblock without added risk"
-      },
-      {
-        "action": "Activate budget request",
-        "confidence": 0.86,
-        "reason": "Fastest path to unblock without added risk"
-      }
-    ],
-    "recommended_action": "Waive revised contract terms",
-    "action_reason": "Fastest path to unblock without added risk",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -8685,7 +8168,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "Currently pending, 0h remaining before breach risk."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1112",
@@ -8696,8 +8179,8 @@
     "priority": "Low",
     "created_date": "2026-06-16T06:30:00Z",
     "last_updated": "2026-07-01T06:15:00Z",
-    "current_stage": "Director Review",
-    "current_owner": "Manager",
+    "current_stage": "Awaiting Advocate",
+    "current_owner": null,
     "next_escalation": null,
     "sla_total_hours": 168,
     "elapsed_hours": 34,
@@ -8743,25 +8226,9 @@
         "status": "Approved"
       }
     ],
-    "top_3_recommendations": [
-      {
-        "action": "Outsource revised contract terms",
-        "confidence": 0.59,
-        "reason": "Balances cost against long-term vendor relationship"
-      },
-      {
-        "action": "Approve audit remediation plan",
-        "confidence": 0.83,
-        "reason": "Preserves stakeholder alignment and reduces rework"
-      },
-      {
-        "action": "Approve escalation to VP",
-        "confidence": 0.68,
-        "reason": "Reduces compliance exposure ahead of audit window"
-      }
-    ],
-    "recommended_action": "Outsource revised contract terms",
-    "action_reason": "Balances cost against long-term vendor relationship",
+    "top_3_recommendations": null,
+    "recommended_action": null,
+    "action_reason": null,
     "action_taken": null,
     "resolved": false,
     "resolution_time_hours": null,
@@ -8770,7 +8237,7 @@
     "human_override": false,
     "override_reason": null,
     "fairness_flag": false,
-    "audit_notes": "On track, 134h remaining in SLA window."
+    "audit_notes": null
   },
   {
     "decision_id": "DEC-1113",

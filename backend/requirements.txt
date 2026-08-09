@@ -12,3 +12,4 @@ langchain-core>=0.1.0
 langchain-openai>=0.0.2
 openai>=1.0.0
 langchain-google-genai>=1.0.0
+langchain-anthropic

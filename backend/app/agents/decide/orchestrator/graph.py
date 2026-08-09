@@ -80,6 +80,33 @@ def _opt_int(val: Any) -> Optional[int]:
         return None
 
 
+def has_valid_scout_state(record: Dict[str, Any]) -> bool:
+    return bool(
+        record.get("title") and 
+        record.get("title") != "Pending Decision Extraction" and 
+        record.get("department") and 
+        record.get("priority")
+    )
+
+def has_valid_economist_state(record: Dict[str, Any]) -> bool:
+    return (
+        record.get("risk_score") is not None and 
+        record.get("risk_level") is not None and 
+        record.get("estimated_loss") is not None and
+        record.get("primary_root_cause") is not None
+    )
+
+def has_valid_advocate_state(record: Dict[str, Any]) -> bool:
+    return bool(record.get("recommended_action"))
+
+def has_valid_auditor_state(record: Dict[str, Any]) -> bool:
+    return (
+        record.get("fairness_flag") is not None and
+        bool(record.get("audit_notes"))
+    )
+
+
+
 # ---------------------------------------------------------------------------
 # Helper Utility: Consolidated Decision Record Synthesizer
 # ---------------------------------------------------------------------------
@@ -286,6 +313,48 @@ def scout_node(state: DecideOrchestratorState) -> Dict[str, Any]:
 
     logger.info(f"[Scout Node] Ingesting context for Decision ID: {decision_id or 'Auto-Detect'}")
 
+    if state.get("decision_record"):
+        existing_record = state.get("decision_record", {})
+        if has_valid_scout_state(existing_record):
+            logger.info(f"[Scout Node] [REUSE] Bypassing Scout execution. Using existing valid state.")
+            # Synthesize scout_payload so downstream nodes can use it
+            reused_payload = {
+                "decision_id": decision_id or existing_record.get("decision_id"),
+                "status": "SUCCESS",
+                "output": {
+                    "title": existing_record.get("title"),
+                    "department": existing_record.get("department"),
+                    "decision_type": existing_record.get("decision_type"),
+                    "business_unit": existing_record.get("business_unit"),
+                    "priority": existing_record.get("priority"),
+                    "sla_total_hours": existing_record.get("sla_total_hours"),
+                    "dependencies": existing_record.get("dependencies"),
+                    "current_owner": existing_record.get("current_owner"),
+                    "next_escalation": existing_record.get("next_escalation"),
+                }
+            }
+            
+            # Identify current pipeline stage
+            current_stage = "Scouted"
+            if not has_valid_economist_state(existing_record):
+                current_stage = "Economist Pending"
+            elif not has_valid_advocate_state(existing_record):
+                current_stage = "Advocate Pending"
+            elif not has_valid_auditor_state(existing_record):
+                current_stage = "Audit Pending"
+            else:
+                current_stage = "Completed"
+
+            return {
+                "decision_id": decision_id or existing_record.get("decision_id"),
+                "scout_payload": reused_payload,
+                "current_status": AgentStatus.SUCCESS,
+                "current_stage": current_stage,
+                "decision_record": existing_record,
+            }
+        else:
+            logger.info(f"[Scout Node] [EXECUTE] Executing Scout.")
+
     try:
         response: Dict[str, Any] = run_scout_agent(
             input_data=raw_input,
@@ -414,6 +483,13 @@ def economist_node(state: DecideOrchestratorState) -> Dict[str, Any]:
 
     logger.info(f"[Economist Node] Pricing delay economics for Decision ID: {decision_id}")
 
+    import json
+    raw_input_val = state.get("raw_input", "")
+    if isinstance(raw_input_val, dict):
+        raw_content_str = json.dumps(raw_input_val)
+    else:
+        raw_content_str = str(raw_input_val)
+
     # Prepare normalized input payload for Economist
     decision_input: Dict[str, Any] = {
         "decision_id": decision_id,
@@ -424,11 +500,53 @@ def economist_node(state: DecideOrchestratorState) -> Dict[str, Any]:
         "priority": scout_out.get("priority", "Medium"),
         "sla_total_hours": _safe_int(scout_out.get("sla_total_hours"), 72),
         "elapsed_hours": elapsed_hours,
-        "raw_content": str(state.get("raw_input", "")),
+        "raw_content": raw_content_str,
         "dependencies": scout_out.get("dependencies", []),
         "current_owner": scout_out.get("current_owner"),
         "next_escalation": scout_out.get("next_escalation"),
     }
+
+    if state.get("decision_record"):
+        existing_record = state.get("decision_record", {})
+        if has_valid_economist_state(existing_record):
+            logger.info(f"[Economist Node] [REUSE] Bypassing execution. Using existing valid state.")
+            reused_payload = {
+                "status": "SUCCESS",
+                "output": {
+                    "breach_probability": existing_record.get("breach_probability"),
+                    "risk_score": existing_record.get("risk_score"),
+                    "risk_level": existing_record.get("risk_level"),
+                    "business_risk": existing_record.get("business_risk"),
+                    "compliance_risk": existing_record.get("compliance_risk"),
+                    "reputation_risk": existing_record.get("reputation_risk"),
+                    "prediction_confidence": existing_record.get("prediction_confidence"),
+                    "cost_per_day": existing_record.get("cost_per_day"),
+                    "estimated_loss": existing_record.get("estimated_loss"),
+                    "projected_loss_3_days": existing_record.get("projected_loss_3_days"),
+                    "projected_loss_7_days": existing_record.get("projected_loss_7_days"),
+                    "financial_breakdown": existing_record.get("financial_breakdown"),
+                    "ROI_if_resolved": existing_record.get("ROI_if_resolved"),
+                    "primary_root_cause": existing_record.get("primary_root_cause"),
+                    "secondary_root_cause": existing_record.get("secondary_root_cause"),
+                }
+            }
+            
+            current_stage = "Priced"
+            if not has_valid_advocate_state(existing_record):
+                current_stage = "Advocate Pending"
+            elif not has_valid_auditor_state(existing_record):
+                current_stage = "Audit Pending"
+            else:
+                current_stage = "Completed"
+
+            return {
+                "economist_payload": reused_payload,
+                "current_status": AgentStatus.SUCCESS,
+                "current_stage": current_stage,
+                "decision_record": existing_record,
+            }
+        else:
+            logger.info(f"[Economist Node] [EXECUTE] Executing Economist.")
 
     try:
         response: Dict[str, Any] = run_economist_agent(decision_input)
@@ -578,6 +696,35 @@ def advocate_node(state: DecideOrchestratorState) -> Dict[str, Any]:
         "financial_breakdown": economist_out.get("financial_breakdown", {}),
     }
 
+    if state.get("decision_record"):
+        existing_record = state.get("decision_record", {})
+        if has_valid_advocate_state(existing_record):
+            logger.info(f"[Advocate Node] [REUSE] Bypassing execution. Using existing valid state.")
+            reused_payload = {
+                "status": "SUCCESS",
+                "data": {
+                    "stakeholders": existing_record.get("stakeholders"),
+                    "top_3_recommendations": existing_record.get("top_3_recommendations"),
+                    "recommended_action": existing_record.get("recommended_action"),
+                    "action_reason": existing_record.get("action_reason"),
+                }
+            }
+            
+            current_stage = "Recommended"
+            if not has_valid_auditor_state(existing_record):
+                current_stage = "Audit Pending"
+            else:
+                current_stage = "Completed"
+
+            return {
+                "advocate_payload": reused_payload,
+                "current_status": AgentStatus.SUCCESS,
+                "current_stage": current_stage,
+                "decision_record": existing_record,
+            }
+        else:
+            logger.info(f"[Advocate Node] [EXECUTE] Executing Advocate.")
+
     try:
         response: Dict[str, Any] = run_advocate_agent(advocate_input, metadata=meta)
         resp_status_str = str(response.get("status", AgentStatus.SUCCESS.value))
@@ -723,6 +870,36 @@ def auditor_node(state: DecideOrchestratorState) -> Dict[str, Any]:
         "recommended_action": advocate_data.get("recommended_action", ""),
         "top_3_recommendations": advocate_data.get("top_3_recommendations", []),
     }
+
+    if state.get("decision_record"):
+        existing_record = state.get("decision_record", {})
+        if has_valid_auditor_state(existing_record):
+            logger.info(f"[Auditor Node] [REUSE] Bypassing execution. Using existing valid state.")
+            
+            reused_payload = {
+                "status": "SUCCESS",
+                "data": {
+                    "fairness_flag": existing_record.get("fairness_flag"),
+                    "audit_rationale": existing_record.get("audit_notes"),
+                }
+            }
+
+            # Map existing stage to AgentStatus if possible, else default
+            next_status = AgentStatus.APPROVED
+            stage_name = existing_record.get("current_stage", "Audited")
+            if "Pending" in stage_name or "Waiting" in stage_name:
+                next_status = AgentStatus.WAITING_FOR_APPROVAL
+            elif "Reject" in stage_name:
+                next_status = AgentStatus.REJECTED
+                
+            return {
+                "auditor_payload": reused_payload,
+                "current_status": next_status,
+                "current_stage": stage_name,
+                "decision_record": existing_record,
+            }
+        else:
+            logger.info(f"[Auditor Node] [EXECUTE] Executing Auditor.")
 
     try:
         response: Dict[str, Any] = run_auditor_agent(auditor_input)

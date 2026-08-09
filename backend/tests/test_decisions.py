@@ -24,7 +24,10 @@ def test_get_decision_not_found():
     assert "detail" in response.json()
 
 
-def test_draft_action_success():
+from unittest.mock import patch, MagicMock
+
+@patch('app.core.llm.LLMManager.generate', return_value=MagicMock(content="Subject: Urgent Escalation required for..."))
+def test_draft_action_success(mock_generate):
     response = client.post("/v1/decisions/DEC-1002/draft-action")
     assert response.status_code == 200
     data = response.json()

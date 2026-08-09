@@ -231,6 +231,12 @@ class DecisionRecordInput(BaseModel):
     dependencies: List[str] = Field(default_factory=list, description="Blocking prerequisites or dependencies")
     current_owner: Optional[str] = Field(None, description="Current owner role")
     next_escalation: Optional[str] = Field(None, description="Next escalation role")
+    primary_root_cause: Optional[str] = Field(None, description="Existing root cause from upstream")
+    secondary_root_cause: Optional[str] = Field(None, description="Existing secondary root cause from upstream")
+    business_risk: Optional[str] = Field(None, description="Existing business risk")
+    compliance_risk: Optional[str] = Field(None, description="Existing compliance risk")
+    reputation_risk: Optional[str] = Field(None, description="Existing reputation risk")
+    explicit_base_cost: Optional[float] = Field(None, description="Existing explicit base cost")
 
 
 class EconomistAgentResponse(BaseModel):

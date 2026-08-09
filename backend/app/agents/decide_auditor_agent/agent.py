@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from typing import Union, Dict, Any, Optional, Tuple, List
 from pydantic import ValidationError
 
+from app.core.llm import llm_manager
+
 try:
     from decide_auditor_agent.models import (
         BiasCategory,
@@ -224,47 +226,8 @@ class AuditorAgent:
        (80% Four-Fifths Rule) and human override frequency patterns across departments.
     """
 
-    def __init__(
-        self,
-        model_name: Optional[str] = None,
-        temperature: float = 0.0,
-        api_key: Optional[str] = None,
-        provider: str = "auto",
-    ):
-        self.provider = provider.lower()
-        self.temperature = temperature
-        
-        # Load API keys securely from parameters or environment
-        self.openai_api_key = api_key if self.provider in ["auto", "openai"] else None
-        self.openai_api_key = self.openai_api_key or os.getenv("OPENAI_API_KEY")
-        
-        self.gemini_api_key = api_key if self.provider in ["auto", "gemini", "google"] else None
-        self.gemini_api_key = self.gemini_api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        
-        self.anthropic_api_key = api_key if self.provider in ["auto", "anthropic"] else None
-        self.anthropic_api_key = self.anthropic_api_key or os.getenv("ANTHROPIC_API_KEY")
-
-        # Determine actual provider if "auto"
-        active_provider = self.provider
-        if active_provider == "auto":
-            if self.openai_api_key:
-                active_provider = "openai"
-            elif self.anthropic_api_key:
-                active_provider = "anthropic"
-            elif self.gemini_api_key:
-                active_provider = "gemini"
-
-        # Set default model name per provider if not explicitly provided
-        if model_name:
-            self.model_name = model_name
-        elif active_provider == "anthropic":
-            self.model_name = os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
-        elif active_provider in ["gemini", "google"]:
-            self.model_name = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
-        else:
-            self.model_name = os.getenv("OPENAI_MODEL", "gpt-4o")
-
-        logger.info(f"Initialized AuditorAgent [Model: {self.model_name}, Provider: {self.provider}]")
+    def __init__(self):
+        logger.info("Initialized AuditorAgent [Provider: shared LLMManager]")
 
     def _normalize_input(
         self,
@@ -331,117 +294,14 @@ class AuditorAgent:
 
     def _call_llm(self, prompt: str) -> Union[AuditorLLMExtractionResult, str, Dict[str, Any]]:
         """
-        Executes structured LLM extraction for real-time compliance and bias analysis.
-        Supports OpenAI, LangChain, or structured JSON extraction with deterministic fallback.
+        Executes structured LLM extraction using shared LLMManager.
         """
-        errors: List[str] = []
-
-        # 1. Attempt native OpenAI structured outputs API if provider is openai or auto
-        if (self.provider in ["auto", "openai"]) and self.openai_api_key:
-            try:
-                logger.info(f"[LLM] Provider selected: OpenAI")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                from openai import OpenAI
-                client = OpenAI(api_key=self.openai_api_key)
-                response = client.beta.chat.completions.parse(
-                    model=self.model_name,
-                    messages=[
-                        {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
-                        {"role": "user", "content": prompt}
-                    ],
-                    response_format=AuditorLLMExtractionResult,
-                    temperature=self.temperature,
-                )
-                parsed = response.choices[0].message.parsed
-                if parsed:
-                    return parsed
-                else:
-                    refusal = response.choices[0].message.refusal
-                    errors.append(f"OpenAI refused extraction: {refusal}")
-            except Exception as e:
-                errors.append(f"OpenAI native client error: {str(e)}")
-
-        # 2. Dynamic LangChain Chat Model Selection based on self.provider
-        try:
-            from langchain_core.messages import SystemMessage, HumanMessage
-            llm = None
-
-            # Anthropic Provider
-            if (self.provider == "anthropic") or (self.provider == "auto" and self.anthropic_api_key and not self.openai_api_key):
-                if not self.anthropic_api_key:
-                    raise ValueError("Anthropic API key is required for provider 'anthropic'. Set ANTHROPIC_API_KEY.")
-                logger.info(f"[LLM] Provider selected: Anthropic")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                from langchain_anthropic import ChatAnthropic
-                llm = ChatAnthropic(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    api_key=self.anthropic_api_key
-                )
-
-            # Gemini / Google Provider
-            elif (self.provider in ["gemini", "google"]) or (self.provider == "auto" and self.gemini_api_key and not self.openai_api_key):
-                if not self.gemini_api_key:
-                    raise ValueError("Google/Gemini API key is required for provider 'gemini'. Set GEMINI_API_KEY or GOOGLE_API_KEY.")
-                logger.info(f"[LLM] Provider selected: Gemini")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                try:
-                    from langchain_google_genai import ChatGoogleGenerativeAI
-                except ImportError:
-                    raise ImportError("The 'langchain_google_genai' package is required for the Gemini/Google provider. Install via 'pip install langchain-google-genai'.")
-                llm = ChatGoogleGenerativeAI(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    google_api_key=self.gemini_api_key
-                )
-
-            # OpenAI / Default Provider
-            elif (self.provider in ["openai", "langchain", "auto"]) and self.openai_api_key:
-                logger.info(f"[LLM] Provider selected: LangChain OpenAI")
-                logger.info(f"[LLM] Model: {self.model_name}")
-                from langchain_openai import ChatOpenAI
-                llm = ChatOpenAI(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    api_key=self.openai_api_key
-                )
-
-            if llm is not None:
-                structured_llm = llm.with_structured_output(AuditorLLMExtractionResult)
-                result = structured_llm.invoke([
-                    SystemMessage(content=AUDITOR_SYSTEM_PROMPT),
-                    HumanMessage(content=prompt)
-                ])
-                if isinstance(result, AuditorLLMExtractionResult):
-                    return result
-                elif isinstance(result, dict):
-                    return AuditorLLMExtractionResult.model_validate(result)
-
-        except Exception as e:
-            errors.append(f"LangChain ({self.provider}) error: {str(e)}")
-
-        # 3. Direct OpenAI JSON object fallback if configured
-        if self.openai_api_key:
-            try:
-                import openai
-                client = openai.OpenAI(api_key=self.openai_api_key)
-                response = client.chat.completions.create(
-                    model=self.model_name,
-                    temperature=self.temperature,
-                    response_format={"type": "json_object"},
-                    messages=[
-                        {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
-                        {"role": "user", "content": prompt}
-                    ]
-                )
-                content = response.choices[0].message.content or "{}"
-                return content
-            except Exception as e:
-                errors.append(f"Direct OpenAI error: {str(e)}")
-
-        err_msg = f"No configured LLM provider succeeded. Details: {'; '.join(errors)}"
-        logger.error(f"LLM extraction failure for provider '{self.provider}': {err_msg}")
-        raise RuntimeError(err_msg)
+        return llm_manager.generate(
+            agent_name="Auditor",
+            system_prompt=AUDITOR_SYSTEM_PROMPT,
+            user_prompt=prompt,
+            response_model=AuditorLLMExtractionResult
+        )
 
     # =========================================================================
     # REAL-TIME AUDIT MODE
