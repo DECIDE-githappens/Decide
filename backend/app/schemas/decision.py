@@ -58,6 +58,7 @@ class DecisionRecordResponse(BaseModel):
     reputation_risk: Optional[str] = None
     prediction_confidence: Optional[float] = None
     cost_per_day: Optional[float] = None
+    cost_of_delay_per_day: Optional[float] = None
     estimated_loss: Optional[float] = None
     projected_loss_3_days: Optional[float] = None
     projected_loss_7_days: Optional[float] = None

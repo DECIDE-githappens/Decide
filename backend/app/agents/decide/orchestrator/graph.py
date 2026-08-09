@@ -80,29 +80,42 @@ def _opt_int(val: Any) -> Optional[int]:
         return None
 
 
+def _is_valid_string(val: Any) -> bool:
+    if not isinstance(val, str):
+        return val is not None
+    v = val.strip().lower()
+    return bool(v and v not in ["pending", "unknown", "none", "n/a", "null", "pending analysis"])
+
 def has_valid_scout_state(record: Dict[str, Any]) -> bool:
     return bool(
-        record.get("title") and 
+        _is_valid_string(record.get("title")) and 
         record.get("title") != "Pending Decision Extraction" and 
-        record.get("department") and 
-        record.get("priority")
+        _is_valid_string(record.get("department")) and 
+        _is_valid_string(record.get("priority"))
     )
 
 def has_valid_economist_state(record: Dict[str, Any]) -> bool:
+    rc = record.get("primary_root_cause")
+    rc_valid = _is_valid_string(rc) or (isinstance(rc, str) and rc.strip().lower() == "none")
     return (
         record.get("risk_score") is not None and 
-        record.get("risk_level") is not None and 
+        _is_valid_string(record.get("risk_level")) and 
         record.get("estimated_loss") is not None and
-        record.get("primary_root_cause") is not None
+        rc_valid
     )
 
 def has_valid_advocate_state(record: Dict[str, Any]) -> bool:
-    return bool(record.get("recommended_action"))
+    recs = record.get("top_3_recommendations")
+    action = record.get("recommended_action")
+    return bool(
+        recs and isinstance(recs, list) and len(recs) == 3 and
+        _is_valid_string(action)
+    )
 
 def has_valid_auditor_state(record: Dict[str, Any]) -> bool:
     return (
         record.get("fairness_flag") is not None and
-        bool(record.get("audit_notes"))
+        _is_valid_string(record.get("audit_notes"))
     )
 
 
@@ -254,6 +267,7 @@ def synthesize_decision_record(
         "reputation_risk": economist_out.get("reputation_risk") or existing_record.get("reputation_risk") or "Low",
         "prediction_confidence": _opt_float(economist_out.get("prediction_confidence") or existing_record.get("prediction_confidence")),
         "cost_per_day": _safe_float(economist_out.get("cost_per_day") or existing_record.get("cost_per_day"), 0.0),
+        "cost_of_delay_per_day": _safe_float(economist_out.get("cost_of_delay_per_day") or existing_record.get("cost_of_delay_per_day"), 0.0),
         "estimated_loss": _safe_float(economist_out.get("estimated_loss") or existing_record.get("estimated_loss"), 0.0),
         "projected_loss_3_days": _safe_float(economist_out.get("projected_loss_3_days") or existing_record.get("projected_loss_3_days"), 0.0),
         "projected_loss_7_days": _safe_float(economist_out.get("projected_loss_7_days") or existing_record.get("projected_loss_7_days"), 0.0),

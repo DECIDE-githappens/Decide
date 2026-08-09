@@ -342,7 +342,30 @@ class EconomistAgent:
                 )
 
                 # Step 1: Qualitative LLM extraction
-                llm_result = self._call_llm(prompt)
+                try:
+                    llm_result = self._call_llm(prompt)
+                except Exception as llm_exc:
+                    logger.warning(f"Economist LLM extraction failed: {llm_exc}. Using deterministic fallback.")
+                    
+                    def get_enum(enum_cls, val, default):
+                        try:
+                            return enum_cls(val) if val else default
+                        except ValueError:
+                            return default
+                            
+                    llm_result = EconomistLLMExtractionResult(
+                        explicit_base_cost=None,
+                        revenue_loss_share=None,
+                        sla_penalty_amount=None,
+                        primary_root_cause=get_enum(RootCauseEnum, decision.primary_root_cause, RootCauseEnum.PROCESS_INDECISION),
+                        secondary_root_cause=get_enum(RootCauseEnum, decision.secondary_root_cause, RootCauseEnum.NONE),
+                        root_cause_detail="Generated via deterministic fallback due to LLM timeout/failure.",
+                        business_risk=get_enum(RiskLevelEnum, decision.business_risk, RiskLevelEnum.MEDIUM),
+                        compliance_risk=get_enum(RiskLevelEnum, decision.compliance_risk, RiskLevelEnum.LOW),
+                        reputation_risk=get_enum(RiskLevelEnum, decision.reputation_risk, RiskLevelEnum.LOW),
+                        prediction_confidence=0.5,
+                        reasoning="Calculated via deterministic matrix (fallback)."
+                    )
 
             # Step 2: Hybrid Cost Routing
             fallback_cost = get_fallback_base_cost(decision.decision_type, decision.priority)
@@ -392,6 +415,7 @@ class EconomistAgent:
                 reputation_risk=llm_result.reputation_risk,
                 prediction_confidence=llm_result.prediction_confidence,
                 cost_per_day=metrics["cost_per_day"],
+                cost_of_delay_per_day=metrics["cost_per_day"],
                 estimated_loss=metrics["estimated_loss"],
                 projected_loss_3_days=metrics["projected_loss_3_days"],
                 projected_loss_7_days=metrics["projected_loss_7_days"],

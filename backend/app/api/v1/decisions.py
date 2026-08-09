@@ -122,7 +122,10 @@ def generate_draft_action(decision_id: str, db: Session = Depends(get_db)):
         response_text = result.content
     except Exception as e:
         logger.error(f"[AI FLOW] Advocate draft generation failed: {e}")
-        response_text = "Subject: Error generating draft\n\nPlease check system logs."
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Draft generation failed: {str(e)}"
+        )
         
     return DraftActionResponse(content=response_text)
 

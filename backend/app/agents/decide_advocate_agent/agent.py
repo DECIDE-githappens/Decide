@@ -344,7 +344,16 @@ class AdvocateAgent:
             )
 
             # Step 3: LLM Structured Output Extraction
-            llm_result: AdvocateLLMExtractionResult = self._call_llm(prompt)
+            try:
+                llm_result: AdvocateLLMExtractionResult = self._call_llm(prompt)
+            except Exception as llm_exc:
+                logger.warning(f"Advocate LLM extraction failed: {llm_exc}. Using deterministic fallback.")
+                llm_result = AdvocateLLMExtractionResult(
+                    recommendations=[],
+                    stakeholders=[decision.department or "Operations", "Executive Leadership"],
+                    recommended_action="",
+                    reasoning="Generated via deterministic fallback due to LLM timeout/failure."
+                )
 
             # Step 4: Deterministic Python Heuristics
             # 4.1 Urgency mapping strictly from risk_score
@@ -364,8 +373,9 @@ class AdvocateAgent:
                 stakeholders = [decision.department or "Operations", "Executive Leadership"]
 
             # Step 5: Construct Final DECIDE API Contract v2 Payload
-            final_action = llm_result.recommended_action.strip() if llm_result.recommended_action else ""
-            if len(final_action) < 5:
+            if top_3_recs:
+                final_action = top_3_recs[0].action
+            else:
                 final_action = f"Execute recommended interventions to resolve {decision.primary_root_cause}."
 
             decision_output = AdvocateDecisionOutput(

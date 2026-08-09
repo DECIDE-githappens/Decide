@@ -18,7 +18,6 @@ import {
   getDecision,
   generateDraftAction,
   resolveDecision,
-  analyzeDecision,
   DecisionRecord
 } from '../services/api';
 
@@ -35,10 +34,6 @@ export const Resolve: React.FC = () => {
   const [draftContent, setDraftContent] = useState<string>('');
   const [generatingDraft, setGeneratingDraft] = useState<boolean>(false);
   const [draftError, setDraftError] = useState<string | null>(null);
-
-  // Analysis state
-  const [analyzing, setAnalyzing] = useState<boolean>(false);
-  const [analysisError, setAnalysisError] = useState<string | null>(null);
 
   // Form state
   const [actionTaken, setActionTaken] = useState<string>('');
@@ -91,22 +86,6 @@ export const Resolve: React.FC = () => {
       setDraftError(err.message || 'Failed to generate draft action.');
     } finally {
       setGeneratingDraft(false);
-    }
-  };
-
-  // Handle AI analysis
-  const handleAnalyze = async () => {
-    if (!decision_id) return;
-    setAnalyzing(true);
-    setAnalysisError(null);
-    try {
-      const updatedDecision = await analyzeDecision(decision_id);
-      setDecision(updatedDecision);
-      setActionTaken(updatedDecision.recommended_action || '');
-    } catch (err: any) {
-      setAnalysisError(err.message || 'Failed to run AI analysis.');
-    } finally {
-      setAnalyzing(false);
     }
   };
 
@@ -299,23 +278,7 @@ export const Resolve: React.FC = () => {
                   <Sparkles className="w-5 h-5 text-[#10B7B5]" />
                   <span className="text-xs font-bold uppercase tracking-wider">AI Recommended Action</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleAnalyze}
-                  disabled={analyzing}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#10B7B5] hover:bg-[#0D8F8D] border border-[#10B7B5]/40 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${analyzing ? 'animate-spin' : ''}`} />
-                  <span>{analyzing ? 'Running AI Pipeline...' : 'Run Full AI Analysis'}</span>
-                </button>
               </div>
-              
-              {analysisError && (
-                <p className="text-xs text-rose-600 flex items-center space-x-1 mt-2">
-                  <AlertCircle className="w-3.5 h-3.5" />
-                  <span>{analysisError}</span>
-                </p>
-              )}
 
               <p className="text-lg font-bold text-[#0D8F8D]">
                 {decision.recommended_action || "Pending Analysis"}

@@ -90,8 +90,10 @@ class ScoutAgent:
             data = None
             try:
                 data = json.loads(record.raw_content)
-                if isinstance(data, dict) and data.get("title"):
-                    is_structured = True
+                if isinstance(data, dict):
+                    title = str(data.get("title", "")).strip()
+                    if title and title != "Pending Decision Extraction":
+                        is_structured = True
             except (json.JSONDecodeError, TypeError):
                 pass
 
@@ -150,7 +152,30 @@ class ScoutAgent:
                 )
     
                 # Call extraction model
-                extraction_result = self._call_llm(prompt)
+                try:
+                    extraction_result = self._call_llm(prompt)
+                except Exception as llm_exc:
+                    logger.warning(f"Scout LLM extraction failed: {llm_exc}. Using deterministic fallback.")
+                    from decide_scout_agent.models import DepartmentEnum, DecisionTypeEnum
+                    extracted = ScoutDecisionOutput(
+                        title="Decision Detected (Fallback)",
+                        department=DepartmentEnum.OTHER,
+                        decision_type=DecisionTypeEnum.OTHER,
+                        business_unit="Corporate",
+                        priority=PriorityLevel.MEDIUM,
+                        sla_total_hours=72.0,
+                        current_owner="Unassigned",
+                        next_escalation="",
+                        dependencies=[]
+                    )
+                    extraction_result = ScoutLLMExtractionResult(
+                        has_unresolved_decision=True,
+                        confidence=50,
+                        reasoning="Deterministic fallback due to LLM timeout/failure.",
+                        needs_more_information=False,
+                        missing_information_details=[],
+                        extracted_data=extracted
+                    )
 
             # Evaluate extraction status and missing information
             if not extraction_result.has_unresolved_decision:

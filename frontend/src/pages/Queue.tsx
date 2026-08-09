@@ -129,32 +129,6 @@ export default function Queue() {
                 {isExpanded && (
                   <div className="border-t border-gray-200 p-6 bg-gray-50/50">
                     
-                    {/* Full Width: AI Pipeline Status */}
-                    <div className="mb-8">
-                      <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">AI Pipeline Status</h3>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        {/* Scout */}
-                        <div className={`p-4 rounded-lg border ${decision.title && decision.title !== 'Pending Decision Extraction' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
-                          <p className="font-semibold text-sm mb-1">Scout</p>
-                          <p className="text-xs">{decision.title && decision.title !== 'Pending Decision Extraction' ? '✓ Complete' : '⏳ Pending'}</p>
-                        </div>
-                        {/* Economist */}
-                        <div className={`p-4 rounded-lg border ${decision.risk_score !== null && decision.primary_root_cause !== null ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
-                          <p className="font-semibold text-sm mb-1">Economist</p>
-                          <p className="text-xs">{decision.risk_score !== null && decision.primary_root_cause !== null ? '✓ Complete' : '⏳ Pending'}</p>
-                        </div>
-                        {/* Advocate */}
-                        <div className={`p-4 rounded-lg border ${decision.recommended_action ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
-                          <p className="font-semibold text-sm mb-1">Advocate</p>
-                          <p className="text-xs">{decision.recommended_action ? '✓ Complete' : '⏳ Pending'}</p>
-                        </div>
-                        {/* Auditor */}
-                        <div className={`p-4 rounded-lg border ${decision.fairness_flag !== null && decision.audit_notes ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
-                          <p className="font-semibold text-sm mb-1">Auditor</p>
-                          <p className="text-xs">{decision.fairness_flag !== null && decision.audit_notes ? '✓ Complete' : '⏳ Pending'}</p>
-                        </div>
-                      </div>
-                    </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                       {/* Left: Delay Reason & Recommendations */}
@@ -193,6 +167,10 @@ export default function Queue() {
                         <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">Financial Breakdown</h3>
                         {decision.financial_breakdown ? (
                           <div className="grid grid-cols-2 gap-4 bg-white p-6 rounded-lg border border-gray-200 flex-1">
+                            <div>
+                              <p className="text-gray-500 text-sm mb-1">Cost of Delay / Day</p>
+                              <p className="text-xl font-bold text-gray-900">{formatCurrency(decision.cost_per_day || 0)} / day</p>
+                            </div>
                             <div>
                               <p className="text-gray-500 text-sm mb-1">Revenue Loss</p>
                               <p className="text-xl font-bold text-gray-900">{formatCurrency(decision.financial_breakdown.revenue_loss)}</p>

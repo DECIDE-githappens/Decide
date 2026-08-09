@@ -128,6 +128,11 @@ class EconomistDecisionOutput(BaseModel):
         ge=0.0, 
         description="Marginal financial cost of one more day of delay."
     )
+    cost_of_delay_per_day: float = Field(
+        ..., 
+        ge=0.0, 
+        description="The additional financial exposure incurred for each additional day the decision remains unresolved."
+    )
     estimated_loss: float = Field(
         ..., 
         ge=0.0, 

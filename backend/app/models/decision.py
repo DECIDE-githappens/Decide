@@ -33,6 +33,7 @@ class DecisionRecord(Base):
     reputation_risk = Column(String, nullable=True)
     prediction_confidence = Column(Float, nullable=True)
     cost_per_day = Column(Float, nullable=True)
+    cost_of_delay_per_day = Column(Float, nullable=True)
     estimated_loss = Column(Float, nullable=True)
     projected_loss_3_days = Column(Float, nullable=True)
     projected_loss_7_days = Column(Float, nullable=True)
