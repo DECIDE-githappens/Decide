@@ -100,6 +100,23 @@ export async function generateDraftAction(decisionId: string): Promise<DraftActi
   return response.json();
 }
 
+export async function analyzeDecision(decisionId: string): Promise<DecisionRecord> {
+  const response = await fetch(
+    `${API_BASE_URL}/decisions/${encodeURIComponent(decisionId)}/analyze`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => null);
+    throw new Error(errorData?.detail || `Failed to analyze decision (Status: ${response.status})`);
+  }
+  return response.json();
+}
+
 export async function resolveDecision(
   decisionId: string,
   payload: ResolveDecisionPayload

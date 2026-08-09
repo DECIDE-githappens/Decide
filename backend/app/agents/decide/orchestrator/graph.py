@@ -39,12 +39,45 @@ if not logger.handlers:
     logger.setLevel(logging.INFO)
 
 from langgraph.graph import END, START, StateGraph
-from langgraph.state import DecideOrchestratorState
+from decide.orchestrator.state import DecideOrchestratorState
 from decide.core.models import AgentStatus, AuditVerdict
 from decide.agents.scout import run_scout_agent
 from decide.agents.economist import run_economist_agent
 from decide.agents.advocate import run_advocate_agent
 from decide.agents.auditor import run_auditor_agent
+
+
+def _safe_float(val: Any, default: float = 0.0) -> float:
+    try:
+        if val is None or str(val).strip() == "":
+            return default
+        return float(val)
+    except (ValueError, TypeError):
+        return default
+
+def _opt_float(val: Any) -> Optional[float]:
+    try:
+        if val is None or str(val).strip() == "":
+            return None
+        return float(val)
+    except (ValueError, TypeError):
+        return None
+
+def _safe_int(val: Any, default: int = 0) -> int:
+    try:
+        if val is None or str(val).strip() == "":
+            return default
+        return int(float(val))
+    except (ValueError, TypeError):
+        return default
+
+def _opt_int(val: Any) -> Optional[int]:
+    try:
+        if val is None or str(val).strip() == "":
+            return None
+        return int(float(val))
+    except (ValueError, TypeError):
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -97,8 +130,8 @@ def synthesize_decision_record(
         or f"DEC-{now_utc.replace(':', '').replace('-', '')[:8]}"
     )
 
-    sla_total: int = int(scout_out.get("sla_total_hours") or existing_record.get("sla_total_hours") or 72)
-    elapsed: float = float(meta.get("elapsed_hours") or existing_record.get("elapsed_hours") or 0.0)
+    sla_total: int = _safe_int(scout_out.get("sla_total_hours") or existing_record.get("sla_total_hours"), 72)
+    elapsed: float = _safe_float(meta.get("elapsed_hours") or existing_record.get("elapsed_hours"), 0.0)
     remaining: float = max(0.0, sla_total - elapsed)
     breached: bool = elapsed > sla_total
     days_pending: int = int(elapsed // 24) if not existing_record.get("resolved") else 0
@@ -120,7 +153,7 @@ def synthesize_decision_record(
             top_3_recs.append(
                 {
                     "action": r.get("action", ""),
-                    "confidence": float(r.get("confidence_score") or r.get("confidence", 0.9)),
+                    "confidence": _safe_float(r.get("confidence_score") or r.get("confidence"), 0.9),
                     "reason": r.get("reasoning") or r.get("reason", ""),
                 }
             )
@@ -148,7 +181,7 @@ def synthesize_decision_record(
     if isinstance(raw_fin, dict):
         for k in fin_breakdown:
             if k in raw_fin and raw_fin[k] is not None:
-                fin_breakdown[k] = float(raw_fin[k])
+                fin_breakdown[k] = _safe_float(raw_fin[k])
 
     # Governance checks
     fairness_flag: bool = False
@@ -186,19 +219,19 @@ def synthesize_decision_record(
         "delay_reason": economist_out.get("primary_root_cause") or existing_record.get("delay_reason") or "None",
         "dependencies": scout_out.get("dependencies") or existing_record.get("dependencies") or [],
         # Risk & financial modeling
-        "breach_probability": float(economist_out.get("breach_probability") or existing_record.get("breach_probability") or 0.0),
-        "risk_score": float(economist_out.get("risk_score") or existing_record.get("risk_score") or 0.0),
+        "breach_probability": _opt_float(economist_out.get("breach_probability") or existing_record.get("breach_probability")),
+        "risk_score": _safe_int(economist_out.get("risk_score") or existing_record.get("risk_score"), 0),
         "risk_level": economist_out.get("risk_level") or existing_out_level(existing_record) or "Low",
         "business_risk": economist_out.get("business_risk") or existing_record.get("business_risk") or "Low",
         "compliance_risk": economist_out.get("compliance_risk") or existing_record.get("compliance_risk") or "Low",
         "reputation_risk": economist_out.get("reputation_risk") or existing_record.get("reputation_risk") or "Low",
-        "prediction_confidence": float(economist_out.get("prediction_confidence") or existing_record.get("prediction_confidence") or 1.0),
-        "cost_per_day": float(economist_out.get("cost_per_day") or existing_record.get("cost_per_day") or 0.0),
-        "estimated_loss": float(economist_out.get("estimated_loss") or existing_record.get("estimated_loss") or 0.0),
-        "projected_loss_3_days": float(economist_out.get("projected_loss_3_days") or existing_record.get("projected_loss_3_days") or 0.0),
-        "projected_loss_7_days": float(economist_out.get("projected_loss_7_days") or existing_record.get("projected_loss_7_days") or 0.0),
+        "prediction_confidence": _opt_float(economist_out.get("prediction_confidence") or existing_record.get("prediction_confidence")),
+        "cost_per_day": _safe_float(economist_out.get("cost_per_day") or existing_record.get("cost_per_day"), 0.0),
+        "estimated_loss": _safe_float(economist_out.get("estimated_loss") or existing_record.get("estimated_loss"), 0.0),
+        "projected_loss_3_days": _safe_float(economist_out.get("projected_loss_3_days") or existing_record.get("projected_loss_3_days"), 0.0),
+        "projected_loss_7_days": _safe_float(economist_out.get("projected_loss_7_days") or existing_record.get("projected_loss_7_days"), 0.0),
         "financial_breakdown": fin_breakdown,
-        "ROI_if_resolved": float(economist_out.get("ROI_if_resolved") or existing_record.get("ROI_if_resolved") or 0.0),
+        "ROI_if_resolved": _opt_float(economist_out.get("ROI_if_resolved") or existing_record.get("ROI_if_resolved")),
         "primary_root_cause": economist_out.get("primary_root_cause") or existing_record.get("primary_root_cause") or "None",
         "secondary_root_cause": economist_out.get("secondary_root_cause") or existing_record.get("secondary_root_cause") or "None",
         # Stakeholders & recommendations
@@ -209,9 +242,9 @@ def synthesize_decision_record(
         # Resolution (Human-in-the-Loop)
         "action_taken": existing_record.get("action_taken"),
         "resolved": bool(existing_record.get("resolved", False)),
-        "resolution_time_hours": existing_record.get("resolution_time_hours"),
-        "actual_loss": float(existing_record.get("actual_loss", 0.0)),
-        "loss_saved": float(existing_record.get("loss_saved", 0.0)),
+        "resolution_time_hours": _opt_float(existing_record.get("resolution_time_hours")),
+        "actual_loss": _opt_float(existing_record.get("actual_loss")),
+        "loss_saved": _opt_float(existing_record.get("loss_saved")),
         "human_override": bool(existing_record.get("human_override", False)),
         "override_reason": existing_record.get("override_reason"),
         # Governance
@@ -261,7 +294,7 @@ def scout_node(state: DecideOrchestratorState) -> Dict[str, Any]:
 
         resp_status_str = str(response.get("status", AgentStatus.SUCCESS.value))
         resolved_decision_id = str(response.get("decision_id") or decision_id or "DEC-UNKNOWN")
-        confidence_val = int(response.get("confidence", 100))
+        confidence_val = _safe_int(response.get("confidence"), 100)
         reasoning_text = str(response.get("reasoning", "Scout completed context extraction."))
 
         # Map response status to AgentStatus enum
@@ -377,7 +410,7 @@ def economist_node(state: DecideOrchestratorState) -> Dict[str, Any]:
 
     decision_id: str = state.get("decision_id") or "DEC-UNKNOWN"
     meta: Dict[str, Any] = state.get("metadata") or {}
-    elapsed_hours: float = float(meta.get("elapsed_hours", 0.0))
+    elapsed_hours: float = _safe_float(meta.get("elapsed_hours"), 0.0)
 
     logger.info(f"[Economist Node] Pricing delay economics for Decision ID: {decision_id}")
 
@@ -389,7 +422,7 @@ def economist_node(state: DecideOrchestratorState) -> Dict[str, Any]:
         "decision_type": scout_out.get("decision_type", "Other"),
         "business_unit": scout_out.get("business_unit", "Corporate"),
         "priority": scout_out.get("priority", "Medium"),
-        "sla_total_hours": int(scout_out.get("sla_total_hours", 72)),
+        "sla_total_hours": _safe_int(scout_out.get("sla_total_hours"), 72),
         "elapsed_hours": elapsed_hours,
         "raw_content": str(state.get("raw_input", "")),
         "dependencies": scout_out.get("dependencies", []),
@@ -400,7 +433,7 @@ def economist_node(state: DecideOrchestratorState) -> Dict[str, Any]:
     try:
         response: Dict[str, Any] = run_economist_agent(decision_input)
         resp_status_str = str(response.get("status", AgentStatus.SUCCESS.value))
-        confidence_val = int(response.get("confidence", 95))
+        confidence_val = _safe_int(response.get("confidence"), 95)
         reasoning_text = str(response.get("reasoning", "Economist completed financial delay modeling."))
 
         try:
@@ -513,7 +546,7 @@ def advocate_node(state: DecideOrchestratorState) -> Dict[str, Any]:
 
     decision_id: str = state.get("decision_id") or "DEC-UNKNOWN"
     meta: Dict[str, Any] = state.get("metadata") or {}
-    elapsed_hours: float = float(meta.get("elapsed_hours", 0.0))
+    elapsed_hours: float = _safe_float(meta.get("elapsed_hours"), 0.0)
 
     logger.info(f"[Advocate Node] Formulating actionable interventions for Decision ID: {decision_id}")
 
@@ -525,21 +558,21 @@ def advocate_node(state: DecideOrchestratorState) -> Dict[str, Any]:
         "decision_type": scout_out.get("decision_type", "Other"),
         "business_unit": scout_out.get("business_unit", "Corporate"),
         "priority": scout_out.get("priority", "Medium"),
-        "sla_total_hours": int(scout_out.get("sla_total_hours", 72)),
+        "sla_total_hours": _safe_int(scout_out.get("sla_total_hours"), 72),
         "elapsed_hours": elapsed_hours,
         "raw_content": str(state.get("raw_input", "")),
         "dependencies": scout_out.get("dependencies", []),
         "current_owner": scout_out.get("current_owner"),
         "next_escalation": scout_out.get("next_escalation"),
         # Financial metrics from Economist
-        "risk_score": float(economist_out.get("risk_score", 5.0)),
+        "risk_score": _safe_float(economist_out.get("risk_score"), 5.0),
         "risk_level": economist_out.get("risk_level", "Medium"),
-        "breach_probability": float(economist_out.get("breach_probability", 0.5)),
-        "cost_per_day": float(economist_out.get("cost_per_day", 0.0)),
-        "estimated_loss": float(economist_out.get("estimated_loss", 0.0)),
-        "projected_loss_3_days": float(economist_out.get("projected_loss_3_days", 0.0)),
-        "projected_loss_7_days": float(economist_out.get("projected_loss_7_days", 0.0)),
-        "ROI_if_resolved": float(economist_out.get("ROI_if_resolved", 0.0)),
+        "breach_probability": _safe_float(economist_out.get("breach_probability"), 0.5),
+        "cost_per_day": _safe_float(economist_out.get("cost_per_day"), 0.0),
+        "estimated_loss": _safe_float(economist_out.get("estimated_loss"), 0.0),
+        "projected_loss_3_days": _safe_float(economist_out.get("projected_loss_3_days"), 0.0),
+        "projected_loss_7_days": _safe_float(economist_out.get("projected_loss_7_days"), 0.0),
+        "ROI_if_resolved": _safe_float(economist_out.get("ROI_if_resolved"), 0.0),
         "primary_root_cause": economist_out.get("primary_root_cause", "Process - Indecision"),
         "secondary_root_cause": economist_out.get("secondary_root_cause", "None"),
         "financial_breakdown": economist_out.get("financial_breakdown", {}),
@@ -548,7 +581,7 @@ def advocate_node(state: DecideOrchestratorState) -> Dict[str, Any]:
     try:
         response: Dict[str, Any] = run_advocate_agent(advocate_input, metadata=meta)
         resp_status_str = str(response.get("status", AgentStatus.SUCCESS.value))
-        confidence_val = int(response.get("confidence", 90))
+        confidence_val = _safe_int(response.get("confidence"), 90)
         reasoning_text = str(response.get("reasoning", "Advocate formulated actionable resolution plan."))
 
         try:
@@ -663,7 +696,7 @@ def auditor_node(state: DecideOrchestratorState) -> Dict[str, Any]:
 
     decision_id: str = state.get("decision_id") or "DEC-UNKNOWN"
     meta: Dict[str, Any] = state.get("metadata") or {}
-    elapsed_hours: float = float(meta.get("elapsed_hours", 0.0))
+    elapsed_hours: float = _safe_float(meta.get("elapsed_hours"), 0.0)
 
     logger.info(f"[Auditor Node] Executing governance audit gate for Decision ID: {decision_id}")
 
@@ -675,16 +708,16 @@ def auditor_node(state: DecideOrchestratorState) -> Dict[str, Any]:
         "decision_type": scout_out.get("decision_type", "Other"),
         "business_unit": scout_out.get("business_unit", "Corporate"),
         "priority": scout_out.get("priority", "Medium"),
-        "sla_total_hours": int(scout_out.get("sla_total_hours", 72)),
+        "sla_total_hours": _safe_int(scout_out.get("sla_total_hours"), 72),
         "elapsed_hours": elapsed_hours,
         "raw_content": str(state.get("raw_input", "")),
         "dependencies": scout_out.get("dependencies", []),
         "current_owner": scout_out.get("current_owner"),
         "next_escalation": scout_out.get("next_escalation"),
         # Economist
-        "risk_score": float(economist_out.get("risk_score", 5.0)),
-        "projected_loss_7_days": float(economist_out.get("projected_loss_7_days", 0.0)),
-        "estimated_loss": float(economist_out.get("estimated_loss", 0.0)),
+        "risk_score": _safe_float(economist_out.get("risk_score"), 5.0),
+        "projected_loss_7_days": _safe_float(economist_out.get("projected_loss_7_days"), 0.0),
+        "estimated_loss": _safe_float(economist_out.get("estimated_loss"), 0.0),
         "primary_root_cause": economist_out.get("primary_root_cause", "Process - Indecision"),
         # Advocate
         "recommended_action": advocate_data.get("recommended_action", ""),
@@ -694,7 +727,7 @@ def auditor_node(state: DecideOrchestratorState) -> Dict[str, Any]:
     try:
         response: Dict[str, Any] = run_auditor_agent(auditor_input)
         resp_status_str = str(response.get("status", AgentStatus.SUCCESS.value))
-        confidence_val = int(response.get("confidence", 95))
+        confidence_val = _safe_int(response.get("confidence"), 95)
         reasoning_text = str(response.get("reasoning", "Auditor evaluated governance and compliance."))
         data: Dict[str, Any] = response.get("data") or {}
 
@@ -808,13 +841,13 @@ def human_in_the_loop_node(state: DecideOrchestratorState) -> Dict[str, Any]:
             str(feedback.get("override_reason")) if is_override else None
         )
 
-        resolution_hours: float = float(
-            feedback.get("resolution_time_hours") or existing_record.get("elapsed_hours") or 0.0
+        resolution_hours: float = _safe_float(
+            feedback.get("resolution_time_hours") or existing_record.get("elapsed_hours"), 0.0
         )
-        actual_loss: float = float(feedback.get("actual_loss", 0.0))
-        projected_7_days: float = float(existing_record.get("projected_loss_7_days", 0.0))
-        loss_saved: float = float(
-            feedback.get("loss_saved") or max(0.0, projected_7_days - actual_loss)
+        actual_loss: float = _safe_float(feedback.get("actual_loss"), 0.0)
+        projected_7_days: float = _safe_float(existing_record.get("projected_loss_7_days"), 0.0)
+        loss_saved: float = _safe_float(
+            feedback.get("loss_saved") or max(0.0, projected_7_days - actual_loss), 0.0
         )
 
         final_status = AgentStatus.APPROVED if approved else AgentStatus.REJECTED

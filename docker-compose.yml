@@ -26,6 +26,8 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=postgresql://decide_user:decide_password@db:5432/decide_db
+    env_file:
+      - .env
     depends_on:
       db:
         condition: service_healthy

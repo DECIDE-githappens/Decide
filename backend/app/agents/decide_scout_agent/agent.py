@@ -64,15 +64,25 @@ class ScoutAgent:
         self.anthropic_api_key = api_key if self.provider in ["auto", "anthropic"] else None
         self.anthropic_api_key = self.anthropic_api_key or os.getenv("ANTHROPIC_API_KEY")
 
+        # Determine actual provider if "auto"
+        active_provider = self.provider
+        if active_provider == "auto":
+            if self.openai_api_key:
+                active_provider = "openai"
+            elif self.anthropic_api_key:
+                active_provider = "anthropic"
+            elif self.gemini_api_key:
+                active_provider = "gemini"
+
         # Set default model name per provider if not explicitly provided
         if model_name:
             self.model_name = model_name
-        elif self.provider == "anthropic":
-            self.model_name = "claude-3-5-sonnet-20241022"
-        elif self.provider in ["gemini", "google"]:
-            self.model_name = "gemini-1.5-pro"
+        elif active_provider == "anthropic":
+            self.model_name = os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
+        elif active_provider in ["gemini", "google"]:
+            self.model_name = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
         else:
-            self.model_name = "gpt-4o"
+            self.model_name = os.getenv("OPENAI_MODEL", "gpt-4o")
 
         logger.info(f"Initialized ScoutAgent [Model: {self.model_name}, Provider: {self.provider}]")
 
@@ -97,6 +107,8 @@ class ScoutAgent:
         # 1. Attempt native OpenAI structured outputs API if provider is openai or auto
         if (self.provider in ["auto", "openai"]) and self.openai_api_key:
             try:
+                logger.info(f"[LLM] Provider selected: OpenAI")
+                logger.info(f"[LLM] Model: {self.model_name}")
                 from openai import OpenAI
                 client = OpenAI(api_key=self.openai_api_key)
                 response = client.beta.chat.completions.parse(
@@ -126,6 +138,8 @@ class ScoutAgent:
             if (self.provider == "anthropic") or (self.provider == "auto" and self.anthropic_api_key and not self.openai_api_key):
                 if not self.anthropic_api_key:
                     raise ValueError("Anthropic API key is required for provider 'anthropic'. Set ANTHROPIC_API_KEY.")
+                logger.info(f"[LLM] Provider selected: Anthropic")
+                logger.info(f"[LLM] Model: {self.model_name}")
                 from langchain_anthropic import ChatAnthropic
                 llm = ChatAnthropic(
                     model=self.model_name,
@@ -137,6 +151,8 @@ class ScoutAgent:
             elif (self.provider in ["gemini", "google"]) or (self.provider == "auto" and self.gemini_api_key and not self.openai_api_key):
                 if not self.gemini_api_key:
                     raise ValueError("Google/Gemini API key is required for provider 'gemini'. Set GEMINI_API_KEY or GOOGLE_API_KEY.")
+                logger.info(f"[LLM] Provider selected: Gemini")
+                logger.info(f"[LLM] Model: {self.model_name}")
                 try:
                     from langchain_google_genai import ChatGoogleGenerativeAI
                 except ImportError as e:
@@ -151,6 +167,8 @@ class ScoutAgent:
 
             # OpenAI / Default Provider
             elif (self.provider in ["openai", "langchain", "auto"]) and self.openai_api_key:
+                logger.info(f"[LLM] Provider selected: LangChain OpenAI")
+                logger.info(f"[LLM] Model: {self.model_name}")
                 from langchain_openai import ChatOpenAI
                 llm = ChatOpenAI(
                     model=self.model_name,
