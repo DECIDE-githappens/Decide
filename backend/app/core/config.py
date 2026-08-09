@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: List[str] = [
         "http://localhost:3000",
         "http://localhost:5173",
+        "https://decide-frontend.onrender.com"
     ]
 
     model_config = SettingsConfigDict(case_sensitive=True)
